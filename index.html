@@ -743,6 +743,21 @@ addTabs();
 loadRoom();
 resize();
 
+// Make buttons accessible to the website
+Object.assign(window, {
+  save,
+  downloadImage,
+  newRoom,
+  cameraView,
+  setWall,
+  setFloor,
+  renameRoom,
+  rotateItem,
+  resizeItem,
+  deleteItem,
+  removeAll
+});
+
 function animate(){
  requestAnimationFrame(animate);
  controls.update();
