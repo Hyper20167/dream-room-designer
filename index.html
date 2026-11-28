@@ -4,583 +4,751 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dream Room Designer | Interior Studio</title>
+<title>Dream Room | 3D Interior Studio</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
 
-:root {
-  --ink:#28251f;
-  --gold:#b49360;
-  --cream:#f7f4ee;
-  --muted:#89847a;
-  --line:#e9e3d8;
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+body{margin:0;background:#f6f4ef;color:#28251f;font-family:'DM Sans',sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-header{
-  height:76px;background:#fff;display:flex;align-items:center;
-  justify-content:space-between;padding:0 5%;
-  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10
-}
-.logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:700}
-.logo span{color:var(--gold)}
-.header-right{display:flex;align-items:center;gap:12px}
-.small-btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 15px;color:var(--ink)}
-.gold-btn{background:var(--ink);color:#fff;border:0;border-radius:9px;padding:12px 18px}
-.gold-btn:hover{background:var(--gold)}
-main{max-width:1500px;margin:auto;padding:30px 4%}
-.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px;gap:20px}
-.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:800}
-h1{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,44px);font-weight:500;margin:8px 0}
-.subtitle{color:var(--muted);font-size:14px}
-.room-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.room-tab{border:1px solid var(--line);background:#fff;padding:10px 17px;border-radius:9px;color:var(--muted)}
-.room-tab.active{background:var(--ink);color:white;border-color:var(--ink)}
-.workspace{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
-.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:15px}
-.panel h3{font-family:'Playfair Display',serif;font-size:20px;margin:0 0 15px}
-.panel p{color:var(--muted);font-size:12px;line-height:1.6}
-.section-label{font-size:10px;letter-spacing:1.7px;font-weight:800;color:var(--muted);margin:18px 0 10px}
-.color-row{display:flex;flex-wrap:wrap;gap:9px}
-.swatch{width:29px;height:29px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #ddd}
-.swatch.active{box-shadow:0 0 0 2px var(--gold)}
-input[type=color]{width:100%;height:39px;border:1px solid var(--line);background:white;border-radius:8px;padding:4px}
-.catalog{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.catalog-item{background:#faf9f6;border:1px solid var(--line);border-radius:10px;padding:10px 5px;text-align:center;min-width:0}
-.catalog-item:hover{border-color:var(--gold);background:#f8f3e9}
-.catalog-item .emoji{font-size:29px;display:block;margin-bottom:5px}
-.catalog-item strong{font-size:11px;display:block}
-.catalog-item small{font-size:10px;color:var(--muted)}
-.catalog-item.locked{opacity:.8}
-.stage-area{min-width:0}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.toolbar-group{display:flex;gap:7px;flex-wrap:wrap}
-.tool-btn{background:white;border:1px solid var(--line);border-radius:8px;padding:10px 13px;font-size:12px}
-.tool-btn:hover{border-color:var(--gold)}
-.tool-btn.dark{background:var(--ink);color:white;border-color:var(--ink)}
-.stage-wrap{background:#fff;padding:15px;border:1px solid var(--line);border-radius:15px}
-.stage{
-  width:100%;height:500px;position:relative;overflow:hidden;
-  background:#e8d9c5;touch-action:none;isolation:isolate;
-}
-.back-wall{
-  position:absolute;inset:0 0 31% 0;
-  background:var(--wall,#e9dfd1);
-  transition:background .2s;
-}
-.back-wall:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(110deg,rgba(255,255,255,.16),transparent 65%,rgba(0,0,0,.05));
-}
-.floor{
-  position:absolute;bottom:0;left:0;width:100%;height:32%;
-  background:repeating-linear-gradient(0deg,transparent 0 42px,rgba(100,70,40,.08) 43px 44px),
-  repeating-linear-gradient(90deg,#c9ad8d 0 90px,#d6bea0 91px 92px);
-  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
-  border-top:4px solid rgba(120,85,50,.15);
-}
-.ceiling-light{
-  position:absolute;top:0;left:50%;width:2px;height:52px;
-  background:#9c896e;z-index:1
-}
-.ceiling-light:after{
-  content:"";position:absolute;top:48px;left:-17px;width:36px;height:16px;
-  border-radius:50%;background:#d7bb83;box-shadow:0 0 28px #f2d89f
-}
-.window{
-  position:absolute;top:12%;right:9%;width:20%;height:32%;
-  border:8px solid #fff;background:linear-gradient(135deg,#b9d3db,#e5f0eb);
-  box-shadow:0 5px 18px #0002;z-index:1
-}
-.window:before{content:"";position:absolute;left:50%;height:100%;width:5px;background:#fff}
-.window:after{content:"";position:absolute;top:50%;width:100%;height:5px;background:#fff}
-.art{
-  position:absolute;top:17%;left:10%;width:15%;height:20%;
-  border:7px solid #f6efe1;background:#d9c4a2;z-index:1;
-  box-shadow:0 4px 12px #0002;display:grid;place-items:center;font-size:clamp(18px,3vw,34px)
-}
-.rug{
-  position:absolute;bottom:6%;left:24%;width:52%;height:26%;
-  border-radius:50%;background:#eee5d8;border:5px solid #d4c4aa;
-  z-index:1;opacity:.9
-}
-.furniture{
-  position:absolute;z-index:3;cursor:grab;user-select:none;
-  transform:translate(-50%,-50%);text-align:center;
-  min-width:50px;padding:4px;border:2px solid transparent;border-radius:9px;
-  touch-action:none
-}
-.furniture:active{cursor:grabbing}
-.furniture.selected{border:2px dashed var(--gold);background:#ffffff55}
-.furniture .f-emoji{font-size:clamp(35px,6vw,65px);line-height:1.2;filter:drop-shadow(0 5px 3px #0002)}
-.furniture .f-name{font-size:10px;color:#554c40;font-weight:700;text-shadow:0 1px white}
-.furniture .f-emoji{display:block}
-.stage-hint{font-size:11px;color:var(--muted);text-align:center;padding:12px 0 0}
-.selected-tools{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:13px;padding:12px;background:#faf8f4;border-radius:10px}
-.selected-tools.visible{display:flex}
-.selected-tools button{background:white;border:1px solid var(--line);padding:8px 11px;border-radius:7px;font-size:12px}
-.selected-tools span{font-size:12px;color:var(--muted);margin-right:auto}
-.shop{margin-top:24px}
-.shop-heading{display:flex;justify-content:space-between;align-items:center}
-.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.shop-card{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:center}
-.shop-card .shop-emoji{font-size:42px;background:#f7f3ed;padding:12px;border-radius:10px}
-.shop-card h4{margin:10px 0 4px;font-size:13px}
-.shop-card p{font-size:11px;color:var(--muted);margin:4px}
-.shop-card button{margin-top:8px;border:0;background:var(--ink);color:white;border-radius:7px;padding:8px 12px;font-size:11px}
-.shop-card button:disabled{background:#aaa;cursor:not-allowed}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:35px 10px}
-.modal-bg{display:none;position:fixed;inset:0;background:#17130fc9;z-index:30;align-items:center;justify-content:center;padding:20px}
-.modal-bg.open{display:flex}
-.modal{background:white;border-radius:16px;padding:25px;max-width:390px;width:100%;text-align:center}
-.modal h2{font-family:'Playfair Display',serif}
-.modal button{margin:7px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#28251f;color:white;padding:12px 20px;border-radius:10px;font-size:13px;z-index:50;opacity:0;pointer-events:none;transition:.2s}
+header{height:70px;background:white;border-bottom:1px solid #e9e3d8;display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:relative;z-index:5}
+.logo{font:700 23px 'Playfair Display',serif;letter-spacing:1px}
+.logo span{color:#b49360}
+.header-actions{display:flex;gap:9px}
+button{border-radius:8px}
+.dark{background:#292720;color:white;border:0;padding:11px 16px}
+.gold{background:#b49360;color:white;border:0;padding:11px 16px}
+.light{background:white;color:#38342e;border:1px solid #e8e2d8;padding:10px 13px}
+button:hover{filter:brightness(.93)}
+main{max-width:1500px;margin:auto;padding:25px 3%}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#b49360;font-weight:800}
+h1,h2,h3{font-family:'Playfair Display',serif}
+h1{font-size:36px;font-weight:600;margin:7px 0}
+.muted{color:#8c877d;font-size:13px}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}
+.panel{background:white;border:1px solid #e9e3d8;border-radius:13px;padding:17px;margin-bottom:14px}
+.panel h3{font-size:19px;margin:0 0 13px}
+.label{font-size:10px;letter-spacing:1.5px;color:#928b80;font-weight:800;margin:17px 0 9px}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.color{width:28px;height:28px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #ddd}
+.color.active{box-shadow:0 0 0 2px #b49360}
+input[type=color]{width:100%;height:38px;border:1px solid #eee;border-radius:7px}
+.catalog{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.item{border:1px solid #eee9e1;background:#faf9f6;padding:10px 4px;border-radius:8px;text-align:center;color:#38342e}
+.item:hover{border-color:#b49360}
+.item span{display:block;font-size:24px;margin-bottom:5px}
+.item strong{font-size:11px}
+.item small{display:block;font-size:10px;color:#999;margin-top:3px}
+.workspace{min-width:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+.toolbar div{display:flex;gap:7px;flex-wrap:wrap}
+#viewport{width:100%;height:540px;background:#dedbd3;border-radius:12px;overflow:hidden;position:relative}
+#viewport canvas{display:block;width:100%;height:100%}
+.hint{font-size:11px;color:#8b857a;padding:11px 2px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+.tab{background:white;border:1px solid #e8e2d8;padding:9px 14px;color:#777}
+.tab.active{background:#292720;color:white}
+.selected{background:white;border:1px solid #e8e2d8;padding:12px;border-radius:10px;display:none;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.selected.show{display:flex}
+.selected span{font-size:12px;color:#777;margin-right:auto}
+.selected button{background:#f7f5f0;border:1px solid #eee;padding:8px 11px;font-size:12px}
+.shop{margin-top:28px}
+.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.shop-card{background:white;border:1px solid #e9e3d8;border-radius:12px;padding:13px;text-align:center}
+.shop-card .picture{background:#f6f2eb;border-radius:9px;font-size:38px;padding:15px}
+.shop-card h4{font-size:13px;margin:10px 0 4px}
+.shop-card p{font-size:11px;color:#999}
+.shop-card button{background:#292720;color:white;border:0;padding:8px 12px;font-size:11px}
+footer{text-align:center;color:#999;padding:30px;font-size:11px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#292720;color:white;padding:12px 19px;border-radius:9px;z-index:20;opacity:0;transition:.2s;pointer-events:none}
 .toast.show{opacity:1}
 @media(max-width:850px){
- .workspace{grid-template-columns:1fr}
- .stage{height:420px}
+ .layout{grid-template-columns:1fr}
+ #viewport{height:430px}
  .shop-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:500px){
- header{padding:0 4%;height:65px}.logo{font-size:19px}
- .header-right .small-btn{display:none}
- main{padding:22px 4%}
- .stage{height:340px}
- .shop-grid{grid-template-columns:repeat(2,1fr)}
- .intro{align-items:start;flex-direction:column}
+ header{padding:0 3%}.logo{font-size:18px}
+ .header-actions .light{display:none}
+ main{padding:18px 3%}
+ h1{font-size:28px}
+ #viewport{height:360px}
 }
 </style>
 </head>
 <body>
+
 <header>
   <div class="logo">DREAM<span>.</span>ROOM</div>
-  <div class="header-right">
-    <button class="small-btn" onclick="saveDesign()">Save design</button>
-    <button class="gold-btn" onclick="downloadPNG()">Download room ↓</button>
+  <div class="header-actions">
+    <button class="light" onclick="save()">Save design</button>
+    <button class="gold" onclick="downloadImage()">Download ↓</button>
   </div>
 </header>
 
 <main>
-  <section class="intro">
+  <div class="heading">
     <div>
-      <div class="eyebrow">YOUR PERSONAL INTERIOR STUDIO</div>
+      <div class="eyebrow">YOUR PERSONAL DESIGN STUDIO</div>
       <h1>Design your dream space.</h1>
-      <div class="subtitle">A little imagination can create a beautiful room.</div>
+      <div class="muted">Create beautiful rooms in a realistic 3D world.</div>
     </div>
-    <button class="gold-btn" onclick="addRoom()">＋ New room</button>
-  </section>
+    <button class="dark" onclick="newRoom()">＋ New room</button>
+  </div>
 
-  <div class="room-tabs" id="roomTabs"></div>
+  <div class="tabs" id="tabs"></div>
 
-  <div class="workspace">
+  <div class="layout">
     <aside>
       <div class="panel">
-        <h3>Room settings</h3>
-        <div class="section-label">WALL COLOUR</div>
-        <div class="color-row" id="swatches"></div>
-        <p>Or choose any colour you like:</p>
-        <input type="color" id="wallPicker" value="#e9dfd1" onchange="changeWall(this.value)">
-        <div class="section-label">ROOM NAME</div>
-        <input id="roomName" type="text" maxlength="24" placeholder="My dream bedroom"
-          style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px"
-          onchange="renameRoom(this.value)">
-        <div class="section-label">ROOM DECORATION</div>
-        <label style="font-size:12px"><input type="checkbox" id="showWindow" checked onchange="toggleDecor()"> Show window</label><br>
-        <label style="font-size:12px"><input type="checkbox" id="showArt" checked onchange="toggleDecor()"> Show wall art</label><br>
-        <label style="font-size:12px"><input type="checkbox" id="showRug" checked onchange="toggleDecor()"> Show rug</label>
+        <h3>Room design</h3>
+        <div class="label">WALL COLOUR</div>
+        <div class="colors" id="colors"></div>
+        <input type="color" id="wallPicker" value="#e8dfd2" onchange="setWall(this.value)">
+        <div class="label">FLOOR MATERIAL</div>
+        <select id="floorPicker" onchange="setFloor(this.value)" style="width:100%;padding:10px;border:1px solid #e9e3d8;border-radius:8px">
+          <option value="wood">Natural oak</option>
+          <option value="dark">Dark walnut</option>
+          <option value="marble">White marble</option>
+          <option value="grey">Grey stone</option>
+        </select>
+        <div class="label">ROOM NAME</div>
+        <input id="roomName" maxlength="25" onchange="renameRoom(this.value)" style="width:100%;padding:10px;border:1px solid #e9e3d8;border-radius:8px">
       </div>
 
       <div class="panel">
         <h3>Furniture library</h3>
-        <p>Choose an item to add it to your room. Drag it to move it around.</p>
-        <div class="section-label">BEDROOM</div>
-        <div class="catalog" id="bedroomCatalog"></div>
-        <div class="section-label">LIVING ROOM</div>
-        <div class="catalog" id="livingCatalog"></div>
-        <div class="section-label">DECORATION</div>
-        <div class="catalog" id="decorCatalog"></div>
+        <p class="muted">Select furniture to add it to your room.</p>
+        <div class="label">BEDROOM</div>
+        <div class="catalog" id="bedroom"></div>
+        <div class="label">LIVING ROOM</div>
+        <div class="catalog" id="living"></div>
+        <div class="label">DECORATION</div>
+        <div class="catalog" id="decor"></div>
       </div>
     </aside>
 
-    <section class="stage-area">
+    <section class="workspace">
       <div class="toolbar">
-        <div class="toolbar-group">
-          <button class="tool-btn dark" onclick="setView('3d')">◇ 3D view</button>
-          <button class="tool-btn" onclick="setView('flat')">□ Simple view</button>
+        <div>
+          <button class="dark" onclick="cameraView('3d')">◇ 3D View</button>
+          <button class="light" onclick="cameraView('top')">▦ Top View</button>
+          <button class="light" onclick="cameraView('front')">▣ Front View</button>
         </div>
-        <div class="toolbar-group">
-          <button class="tool-btn" onclick="clearFurniture()">Clear room</button>
-          <button class="tool-btn" onclick="saveDesign()">Save</button>
+        <div>
+          <button class="light" onclick="removeAll()">Clear</button>
+          <button class="light" onclick="save()">Save</button>
         </div>
       </div>
 
-      <div class="stage-wrap">
-        <div class="stage" id="stage">
-          <div class="back-wall" id="backWall"></div>
-          <div class="ceiling-light"></div>
-          <div class="window" id="windowDecor"></div>
-          <div class="art" id="artDecor">✿</div>
-          <div class="floor"></div>
-          <div class="rug" id="rugDecor"></div>
-          <div id="furnitureLayer"></div>
-        </div>
-        <div class="stage-hint">✦ Drag furniture to move it · Click an item to edit it</div>
-        <div class="selected-tools" id="selectedTools">
-          <span id="selectedName">Selected item</span>
-          <button onclick="resizeSelected(-5)">− Smaller</button>
-          <button onclick="resizeSelected(5)">＋ Bigger</button>
-          <button onclick="rotateSelected()">↻ Rotate</button>
-          <button onclick="deleteSelected()">✕ Remove</button>
-        </div>
+      <div id="viewport"></div>
+      <div class="hint">🖱️ Drag furniture to move it · Drag the background to rotate your camera · Scroll to zoom</div>
+
+      <div class="selected" id="selected">
+        <span id="selectedName">Selected furniture</span>
+        <button onclick="rotateItem()">↻ Rotate</button>
+        <button onclick="resizeItem(-0.1)">− Smaller</button>
+        <button onclick="resizeItem(0.1)">＋ Bigger</button>
+        <button onclick="deleteItem()">✕ Remove</button>
       </div>
     </section>
   </div>
 
   <section class="shop">
-    <div class="shop-heading">
-      <div>
-        <div class="eyebrow">THE DREAM COLLECTION</div>
-        <h2 style="font-family:'Playfair Display',serif;font-weight:500">Furniture shop</h2>
-        <p class="subtitle">Discover special pieces for your dream home.</p>
-      </div>
-    </div>
-    <div class="shop-grid" id="shopGrid"></div>
+    <div class="eyebrow">THE DREAM COLLECTION</div>
+    <h2 style="font-size:29px;font-weight:500;margin:8px 0">Premium furniture shop</h2>
+    <p class="muted">Discover exclusive furniture for your dream home.</p>
+    <div class="shop-grid" id="shop"></div>
   </section>
 </main>
 
 <footer>© DREAM.ROOM STUDIO · Imagine it. Design it. Love it.</footer>
-
-<div class="modal-bg" id="premiumModal">
-  <div class="modal">
-    <div style="font-size:42px">✦</div>
-    <h2>Premium Collection</h2>
-    <p style="color:#89847a;font-size:13px;line-height:1.7">
-      This is a special premium furniture item. Ask your parent or guardian to help you decide whether to purchase it.
-      This demo website does not take real payments.
-    </p>
-    <button class="gold-btn" onclick="closeModal()">Got it!</button>
-    <button class="small-btn" onclick="closeModal()">Close</button>
-  </div>
-</div>
 <div class="toast" id="toast"></div>
 
-<script>
-const colors = ["#e9dfd1","#f1dfe0","#dce5dc","#dce4ef","#e8e0f2","#f3e9ce","#d8d0c3","#ffffff","#b8a7a0","#c7d4d0"];
-
-const items = [
-  {id:"bed",name:"Luxury bed",emoji:"🛏️",category:"bedroom",size:75},
-  {id:"sofa",name:"Sofa",emoji:"🛋️",category:"living",size:70},
-  {id:"chair",name:"Armchair",emoji:"🪑",category:"living",size:55},
-  {id:"desk",name:"Study desk",emoji:"🖥️",category:"bedroom",size:60},
-  {id:"wardrobe",name:"Wardrobe",emoji:"🚪",category:"bedroom",size:65},
-  {id:"lamp",name:"Floor lamp",emoji:"💡",category:"decor",size:48},
-  {id:"plant",name:"Indoor plant",emoji:"🪴",category:"decor",size:52},
-  {id:"table",name:"Coffee table",emoji:"🪵",category:"living",size:55},
-  {id:"bookshelf",name:"Bookshelf",emoji:"📚",category:"bedroom",size:55},
-  {id:"mirror",name:"Mirror",emoji:"🪞",category:"decor",size:50},
-  {id:"vase",name:"Flower vase",emoji:"🏺",category:"decor",size:43},
-  {id:"tv",name:"Television",emoji:"📺",category:"living",size:55}
-];
-
-const premium = [
-  {id:"goldbed",name:"Royal gold bed",emoji:"👑",price:"Premium"},
-  {id:"grandsofa",name:"Designer sofa",emoji:"🛋️",price:"Premium"},
-  {id:"chandelier",name:"Crystal chandelier",emoji:"💎",price:"Premium"},
-  {id:"piano",name:"Grand piano",emoji:"🎹",price:"Premium"}
-];
-
-let rooms = [];
-let activeRoom = 0;
-let selectedId = null;
-let viewMode = "3d";
-let drag = null;
-
-function makeRoom(name){
-  return {name,wall:"#e9dfd1",furniture:[],decor:{window:true,art:true,rug:true}};
+<script type="importmap">
+{
+ "imports":{
+   "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+   "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+ }
 }
-rooms = [
-  makeRoom("My Bedroom"),
-  makeRoom("Living Room"),
-  makeRoom("Dream Room")
-];
+</script>
 
-function current(){return rooms[activeRoom]}
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
-function renderTabs(){
-  document.getElementById("roomTabs").innerHTML =
-    rooms.map((r,i)=>`<button class="room-tab ${i===activeRoom?'active':''}" onclick="switchRoom(${i})">${escapeHTML(r.name)}</button>`).join("");
-  document.getElementById("roomName").value=current().name;
+const $=id=>document.getElementById(id);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+$('viewport').appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#d8d6d0');
+
+const camera=new THREE.PerspectiveCamera(42,1,0.1,100);
+camera.position.set(12,10,15);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,1.3,0);
+controls.enableDamping=true;
+controls.maxPolarAngle=Math.PI/2.03;
+controls.minDistance=7;
+controls.maxDistance=24;
+
+scene.add(new THREE.HemisphereLight(0xfff7e9,0x8d8273,2));
+
+const sun=new THREE.DirectionalLight(0xfff3df,3.2);
+sun.position.set(-5,12,8);
+sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-12;
+sun.shadow.camera.right=12;
+sun.shadow.camera.top=12;
+sun.shadow.camera.bottom=-12;
+scene.add(sun);
+
+const fill=new THREE.DirectionalLight(0xdce8ff,0.7);
+fill.position.set(7,5,-6);
+scene.add(fill);
+
+const roomGroup=new THREE.Group();
+scene.add(roomGroup);
+const furnitureGroup=new THREE.Group();
+scene.add(furnitureGroup);
+
+const raycaster=new THREE.Raycaster();
+const mouse=new THREE.Vector2();
+const groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+const intersection=new THREE.Vector3();
+
+let wallColor='#e8dfd2';
+let floorType='wood';
+let selected=null;
+let dragging=false;
+let dragOffset=new THREE.Vector3();
+let activeRoom=0;
+let rooms=[];
+let furnitureData=[];
+
+const palettes=['#e8dfd2','#eee4e5','#dce5dc','#dce4ef','#e8e0f2','#f2e8ce','#c9c1b5','#ffffff','#b8a7a0','#d0d7ce'];
+
+function material(color,roughness=.8){
+ return new THREE.MeshStandardMaterial({color,roughness});
 }
-
-function escapeHTML(s){
-  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function box(parent,x,y,z,w,h,d,color,opts={}){
+ const mesh=new THREE.Mesh(
+   new THREE.BoxGeometry(w,h,d),
+   material(color,opts.roughness??.8)
+ );
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ parent.add(mesh);
+ return mesh;
 }
-
-function renderSwatches(){
-  document.getElementById("swatches").innerHTML=colors.map(c=>
-    `<button class="swatch ${current().wall===c?'active':''}" style="background:${c}" aria-label="Choose colour" onclick="changeWall('${c}')"></button>`
-  ).join("");
+function cylinder(parent,x,y,z,r1,r2,h,color){
+ const mesh=new THREE.Mesh(
+   new THREE.CylinderGeometry(r1,r2,h,24),
+   material(color)
+ );
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ parent.add(mesh);
+ return mesh;
 }
-
-function renderCatalog(){
-  ["bedroom","living","decor"].forEach(cat=>{
-    const el=document.getElementById(cat+"Catalog");
-    el.innerHTML=items.filter(x=>x.category===cat).map(x=>
-      `<button class="catalog-item" onclick="addFurniture('${x.id}')"><span class="emoji">${x.emoji}</span><strong>${x.name}</strong><small>＋ Add</small></button>`
-    ).join("");
-  });
-}
-
-function renderShop(){
-  document.getElementById("shopGrid").innerHTML=premium.map(x=>
-    `<div class="shop-card">
-      <div class="shop-emoji">${x.emoji}</div>
-      <h4>${x.name}</h4>
-      <p>✦ Premium collection</p>
-      <button onclick="openPremium()">View premium item</button>
-    </div>`
-  ).join("");
-}
-
-function renderRoom(){
-  const r=current();
-  document.getElementById("backWall").style.background=r.wall;
-  document.getElementById("wallPicker").value=r.wall;
-  document.getElementById("windowDecor").style.display=r.decor.window?"block":"none";
-  document.getElementById("artDecor").style.display=r.decor.art?"grid":"none";
-  document.getElementById("rugDecor").style.display=r.decor.rug?"block":"none";
-  document.getElementById("showWindow").checked=r.decor.window;
-  document.getElementById("showArt").checked=r.decor.art;
-  document.getElementById("showRug").checked=r.decor.rug;
-  renderFurniture();
-  renderSwatches();
-  renderTabs();
-}
-
-function renderFurniture(){
-  const layer=document.getElementById("furnitureLayer");
-  layer.innerHTML="";
-  current().furniture.forEach(f=>{
-    const el=document.createElement("div");
-    el.className="furniture"+(f.uid===selectedId?" selected":"");
-    el.style.left=f.x+"%";
-    el.style.top=f.y+"%";
-    el.style.fontSize=f.size+"px";
-    el.style.transform=`translate(-50%,-50%) rotate(${f.rotation}deg)`;
-    el.innerHTML=`<span class="f-emoji">${f.emoji}</span><span class="f-name">${escapeHTML(f.name)}</span>`;
-    el.addEventListener("pointerdown",e=>startDrag(e,f.uid));
-    el.addEventListener("click",e=>{e.stopPropagation();selectFurniture(f.uid)});
-    layer.appendChild(el);
-  });
-  updateSelectedTools();
+function sphere(parent,x,y,z,r,color){
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),material(color));
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ parent.add(mesh);
+ return mesh;
 }
 
-document.getElementById("stage").addEventListener("pointerdown",e=>{
-  if(e.target.id==="stage"||e.target.id==="backWall"||e.target.classList.contains("floor")){
-    selectFurniture(null);
+function floorMaterial(){
+ const options={
+  wood:'#b68e66',dark:'#654b38',marble:'#e3ded3',grey:'#92918d'
+ };
+ return options[floorType]||options.wood;
+}
+
+function buildRoom(){
+ while(roomGroup.children.length)roomGroup.remove(roomGroup.children[0]);
+
+ const floor=box(roomGroup,0,-.12,0,10,.24,9,floorMaterial());
+ floor.receiveShadow=true;
+
+ // Floorboard detail
+ if(floorType==='wood'||floorType==='dark'){
+  for(let z=-4.2;z<4.5;z+=.55){
+   box(roomGroup,0,.006,z,9.98,.008,.012,floorType==='dark'?'#4d382b':'#916c4e');
   }
+ }
+
+ // Three walls create an open-front 3D room.
+ const wallMat=material(wallColor);
+ const back=new THREE.Mesh(new THREE.BoxGeometry(10,5,.22),wallMat);
+ back.position.set(0,2.5,-4.5);
+ back.castShadow=true;back.receiveShadow=true;
+ roomGroup.add(back);
+
+ const left=new THREE.Mesh(new THREE.BoxGeometry(.22,5,9),material(wallColor));
+ left.position.set(-5,2.5,0);
+ left.castShadow=true;left.receiveShadow=true;
+ roomGroup.add(left);
+
+ const right=new THREE.Mesh(new THREE.BoxGeometry(.22,5,9),material(wallColor));
+ right.position.set(5,2.5,0);
+ right.castShadow=true;right.receiveShadow=true;
+ roomGroup.add(right);
+
+ // Skirting boards
+ box(roomGroup,0,.12,-4.36,9.9,.22,.08,'#f5f0e7');
+ box(roomGroup,-4.86,.12,0,.08,.22,8.9,'#f5f0e7');
+ box(roomGroup,4.86,.12,0,.08,.22,8.9,'#f5f0e7');
+
+ // Back-wall window
+ const frame=box(roomGroup,2.7,2.8,-4.35,2.5,2.4,.12,'#f6f2e9');
+ const glass=box(roomGroup,2.7,2.8,-4.27,2.2,2.1,.035,'#b6d5e1');
+ glass.material.metalness=.1;
+ box(roomGroup,2.7,2.8,-4.23,.055,2.15,.04,'#f8f5ed');
+ box(roomGroup,2.7,2.8,-4.22,2.2,.055,.04,'#f8f5ed');
+
+ // Window light effect
+ const windowLight=new THREE.PointLight(0xffedcf,18,8);
+ windowLight.position.set(2.5,3.2,-2.7);
+ roomGroup.add(windowLight);
+
+ // Wall artwork
+ box(roomGroup,-2.7,3,-4.34,1.45,1.55,.12,'#8c694b');
+ box(roomGroup,-2.7,3,-4.25,1.22,1.32,.06,'#e9dfd1');
+ sphere(roomGroup,-2.7,3,-4.19,.38,'#c49c72');
+}
+
+const catalogue=[
+ {id:'bed',name:'Luxury bed',emoji:'🛏️',category:'bedroom'},
+ {id:'nightstand',name:'Nightstand',emoji:'🗄️',category:'bedroom'},
+ {id:'wardrobe',name:'Wardrobe',emoji:'🚪',category:'bedroom'},
+ {id:'desk',name:'Study desk',emoji:'🖥️',category:'bedroom'},
+ {id:'sofa',name:'Designer sofa',emoji:'🛋️',category:'living'},
+ {id:'chair',name:'Armchair',emoji:'🪑',category:'living'},
+ {id:'table',name:'Coffee table',emoji:'🪵',category:'living'},
+ {id:'tv',name:'TV stand',emoji:'📺',category:'living'},
+ {id:'plant',name:'Indoor plant',emoji:'🪴',category:'decor'},
+ {id:'lamp',name:'Floor lamp',emoji:'💡',category:'decor'},
+ {id:'bookshelf',name:'Bookshelf',emoji:'📚',category:'decor'},
+ {id:'vase',name:'Flower vase',emoji:'🏺',category:'decor'}
+];
+
+function createFurniture(type){
+ const group=new THREE.Group();
+ const wood=material('#a77d55');
+ const white=material('#eee9df');
+ const cream=material('#d7c6ac');
+ const dark=material('#4a4038');
+
+ function b(x,y,z,w,h,d,mat){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;
+  group.add(m);return m;
+ }
+ function leg(x,z,height,color='#6b503a'){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(.09,height,.09),material(color));
+  m.position.set(x,height/2,z);m.castShadow=true;group.add(m);
+ }
+
+ if(type==='bed'){
+  b(0,.38,0,2.8,.35,3.5,wood);
+  b(0,.62,0,2.65,.32,3.35,white);
+  b(0,.82,-1.43,2.8,1.55,.18,wood);
+  b(-.68,.83,-.65,.9,.2,.65,material('#fff9ef'));
+  b(.68,.83,-.65,.9,.2,.65,material('#fff9ef'));
+  b(0,.82,.45,2.5,.13,1.4,material('#c9b69e'));
+  for(const x of [-1.2,1.2])for(const z of [-1.4,1.4])leg(x,z,.4);
+ }
+ if(type==='nightstand'){
+  b(0,.55,0,.9,.85,.8,wood);
+  b(0,.72,.415,.72,.28,.035,cream);
+  b(0,.35,.415,.72,.25,.035,cream);
+  cylinder(group,0,.73,.45,.045,.045,.07,'#b49360');
+  for(const x of [-.35,.35])for(const z of [-.3,.3])leg(x,z,.12);
+ }
+ if(type==='wardrobe'){
+  b(0,1.5,0,1.65,3,.85,wood);
+  b(-.4,1.5,.45,.78,2.85,.035,cream);
+  b(.4,1.5,.45,.78,2.85,.035,cream);
+  for(const x of [-.15,.15]){
+   cylinder(group,x,1.5,.51,.035,.035,.1,'#b49360');
+  }
+ }
+ if(type==='desk'){
+  b(0,.95,0,2.5,.16,1.15,wood);
+  for(const x of [-1,1])for(const z of [-.42,.42])leg(x,z,.9);
+  b(0,.48,-.47,2.2,.06,.08,dark);
+  const monitor=b(0,1.6,-.32,1.15,.72,.07,dark);
+  b(0,1.18,-.32,.09,.35,.09,wood);
+  b(0,1,-.32,.5,.06,.25,wood);
+ }
+ if(type==='sofa'){
+  b(0,.45,0,2.9,.55,1.25,wood);
+  b(0,.82,.05,2.7,.65,.45,cream);
+  b(-1.2,.85,-.15,.35,1,.95,material('#b9a68d'));
+  b(1.2,.85,-.15,.35,1,.95,material('#b9a68d'));
+  for(const x of [-1.1,1.1])for(const z of [-.4,.4])leg(x,z,.22);
+  b(-.55,.9,.35,.75,.12,.2,white);
+  b(.55,.9,.35,.75,.12,.2,white);
+ }
+ if(type==='chair'){
+  b(0,.65,0,.95,.25,.95,wood);
+  b(0,1.2,-.38,.95,1,.18,cream);
+  for(const x of [-.38,.38])for(const z of [-.35,.35])leg(x,z,.65);
+ }
+ if(type==='table'){
+  b(0,.65,0,2,.16,1.35,wood);
+  for(const x of [-.8,.8])for(const z of [-.48,.48])leg(x,z,.6);
+ }
+ if(type==='tv'){
+  b(0,.65,0,2.5,1.2,.55,wood);
+  b(0,1.6,-.05,2.25,1.2,.13,dark);
+  b(0,1.6,.025,2.1,1.05,.035,material('#232b30'));
+  b(0,1.6,.05,1.85,.78,.02,material('#4c5d63'));
+  b(0,1.02,-.05,.1,.35,.12,dark);
+ }
+ if(type==='plant'){
+  cylinder(group,0,.32,0,.35,.24,.6,'#a76e4b');
+  cylinder(group,0,.65,0,.03,.03,.8,'#4f714a');
+  for(let i=0;i<8;i++){
+   const angle=i*Math.PI/4;
+   const leaf=sphere(group,Math.cos(angle)*.35,.85+Math.sin(i)*.1,Math.sin(angle)*.35,.24,'#567e50');
+   leaf.scale.set(.65,1.4,.6);
+  }
+ }
+ if(type==='lamp'){
+  cylinder(group,0,.08,0,.3,.3,.12,'#b49360');
+  cylinder(group,0,.9,0,.045,.045,1.55,'#9c8467');
+  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.2,.55,.6,32),material('#f3e3bd'));
+  shade.position.y=1.85;shade.castShadow=true;group.add(shade);
+  const light=new THREE.PointLight('#ffdb9a',2,4);
+  light.position.y=1.7;group.add(light);
+ }
+ if(type==='bookshelf'){
+  b(0,1.5,0,1.5,3,.45,wood);
+  for(let y=.25;y<3;y+=.65){
+   b(0,y,0,1.5,.09,.52,cream);
+   for(let i=0;i<4;i++){
+    const book=b(-.5+i*.28,y+.2,0,.18,.35,.32,
+      [material('#a45d50'),material('#647c70'),material('#d2ae70'),material('#68798d')][i]);
+   }
+  }
+ }
+ if(type==='vase'){
+  cylinder(group,0,.45,0,.18,.35,.7,'#c4a78b');
+  cylinder(group,0,.85,0,.16,.13,.2,'#c4a78b');
+  for(let i=0;i<4;i++){
+   const angle=i*Math.PI/2;
+   cylinder(group,Math.cos(angle)*.1,1.3,Math.sin(angle)*.1,.018,.018,.9,'#577d4c');
+   sphere(group,Math.cos(angle)*.1,1.75,Math.sin(angle)*.1,.17,'#d29b9a');
+  }
+ }
+ group.userData.type=type;
+ group.userData.name=catalogue.find(x=>x.id===type)?.name||type;
+ group.userData.root=true;
+ group.traverse(obj=>{obj.castShadow=true;obj.receiveShadow=true});
+ return group;
+}
+
+function addFurniture(type,x=0,z=1){
+ const item=catalogue.find(x=>x.id===type);
+ if(!item)return;
+ const group=createFurniture(type);
+ group.position.set(x,0,z);
+ group.userData.uid=crypto.randomUUID();
+ furnitureGroup.add(group);
+ furnitureData.push({type,x,z,rotation:0,scale:1,uid:group.userData.uid});
+ select(group);
+ showToast(item.name+' added!');
+}
+
+function select(obj){
+ selected=obj;
+ $('selected').classList.toggle('show',!!obj);
+ if(obj)$('selectedName').textContent=obj.userData.name;
+}
+
+function syncData(){
+ furnitureData=furnitureGroup.children.map(g=>({
+  type:g.userData.type,
+  x:g.position.x,
+  z:g.position.z,
+  rotation:g.rotation.y,
+  scale:g.scale.x,
+  uid:g.userData.uid
+ }));
+}
+
+function restoreFurniture(){
+ furnitureGroup.clear();
+ furnitureData.forEach(d=>{
+  const g=createFurniture(d.type);
+  g.position.set(d.x,0,d.z);
+  g.rotation.y=d.rotation||0;
+  g.scale.setScalar(d.scale||1);
+  g.userData.uid=d.uid||crypto.randomUUID();
+  furnitureGroup.add(g);
+ });
+ select(null);
+}
+
+function setWall(color){
+ wallColor=color;
+ $('wallPicker').value=color;
+ buildRoom();
+}
+function setFloor(type){
+ floorType=type;
+ buildRoom();
+}
+function cameraView(mode){
+ if(mode==='top'){
+  camera.position.set(0,19,.01);
+  controls.target.set(0,0,0);
+  controls.maxPolarAngle=Math.PI;
+ }else if(mode==='front'){
+  camera.position.set(0,5,18);
+  controls.target.set(0,1.4,0);
+  controls.maxPolarAngle=Math.PI/2.03;
+ }else{
+  camera.position.set(12,10,15);
+  controls.target.set(0,1.3,0);
+  controls.maxPolarAngle=Math.PI/2.03;
+ }
+ controls.update();
+}
+
+function rotateItem(){
+ if(!selected)return;
+ selected.rotation.y+=Math.PI/4;
+ syncData();
+}
+function resizeItem(n){
+ if(!selected)return;
+ const scale=THREE.MathUtils.clamp(selected.scale.x+n,.5,1.8);
+ selected.scale.setScalar(scale);
+ syncData();
+}
+function deleteItem(){
+ if(!selected)return;
+ furnitureGroup.remove(selected);
+ selected=null;
+ syncData();
+ select(null);
+}
+function removeAll(){
+ if(!confirm('Remove all furniture from this room?'))return;
+ furnitureGroup.clear();
+ furnitureData=[];
+ select(null);
+}
+
+function addTabs(){
+ $('tabs').innerHTML=rooms.map((r,i)=>
+ `<button class="tab ${i===activeRoom?'active':''}" data-room="${i}">${escapeHTML(r.name)}</button>`
+ ).join('');
+ $('tabs').querySelectorAll('button').forEach(b=>{
+  b.onclick=()=>switchRoom(Number(b.dataset.room));
+ });
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function switchRoom(i){
+ storeRoom();
+ activeRoom=i;
+ loadRoom();
+}
+function storeRoom(){
+ const r=rooms[activeRoom];
+ if(!r)return;
+ syncData();
+ r.wall=wallColor;
+ r.floor=floorType;
+ r.furniture=JSON.parse(JSON.stringify(furnitureData));
+ r.name=$('roomName').value||r.name;
+}
+function loadRoom(){
+ const r=rooms[activeRoom];
+ wallColor=r.wall;
+ floorType=r.floor;
+ furnitureData=JSON.parse(JSON.stringify(r.furniture||[]));
+ $('wallPicker').value=wallColor;
+ $('floorPicker').value=floorType;
+ $('roomName').value=r.name;
+ buildRoom();
+ restoreFurniture();
+ renderColors();
+ addTabs();
+}
+function newRoom(){
+ if(rooms.length>=8){showToast('Maximum 8 rooms!');return}
+ storeRoom();
+ rooms.push({name:'New Room '+(rooms.length+1),wall:'#e8dfd2',floor:'wood',furniture:[]});
+ activeRoom=rooms.length-1;
+ loadRoom();
+ showToast('New room created!');
+}
+function renameRoom(name){
+ if(name.trim())rooms[activeRoom].name=name.trim().slice(0,25);
+ addTabs();
+}
+function renderColors(){
+ $('colors').innerHTML=palettes.map(c=>
+ `<button class="color ${c===wallColor?'active':''}" style="background:${c}" data-color="${c}" aria-label="Wall colour"></button>`
+ ).join('');
+ $('colors').querySelectorAll('button').forEach(b=>{
+  b.onclick=()=>{setWall(b.dataset.color);renderColors()};
+ });
+}
+
+function renderCatalogue(){
+ ['bedroom','living','decor'].forEach(cat=>{
+  $(cat).innerHTML=catalogue.filter(i=>i.category===cat).map(i=>
+   `<button class="item" data-item="${i.id}"><span>${i.emoji}</span><strong>${i.name}</strong><small>＋ Add</small></button>`
+  ).join('');
+  $(cat).querySelectorAll('button').forEach(b=>{
+   b.onclick=()=>addFurniture(b.dataset.item);
+  });
+ });
+}
+
+const premium=[
+ {name:'Royal bed',emoji:'👑'},
+ {name:'Luxury sofa',emoji:'🛋️'},
+ {name:'Crystal chandelier',emoji:'💎'},
+ {name:'Designer piano',emoji:'🎹'}
+];
+$('shop').innerHTML=premium.map(p=>
+ `<div class="shop-card">
+  <div class="picture">${p.emoji}</div>
+  <h4>${p.name}</h4>
+  <p>✦ Premium collection</p>
+  <button class="premium-button">View item</button>
+ </div>`
+).join('');
+$('shop').querySelectorAll('button').forEach(b=>{
+ b.onclick=()=>showToast('Premium demo: ask a parent about future purchases.');
 });
 
-function addFurniture(id){
-  const item=items.find(x=>x.id===id);
-  if(!item)return;
-  const f={...item,uid:"f"+Date.now()+Math.random(),x:50,y:66,rotation:0};
-  current().furniture.push(f);
-  selectFurniture(f.uid);
-  renderFurniture();
-  toast(item.name+" added!");
+// Furniture selection and dragging
+function setMouse(e){
+ const rect=renderer.domElement.getBoundingClientRect();
+ mouse.x=((e.clientX-rect.left)/rect.width)*2-1;
+ mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;
+ raycaster.setFromCamera(mouse,camera);
 }
-
-function selectFurniture(id){
-  selectedId=id;
-  renderFurniture();
-}
-
-function updateSelectedTools(){
-  const f=current().furniture.find(x=>x.uid===selectedId);
-  const box=document.getElementById("selectedTools");
-  box.classList.toggle("visible",!!f);
-  if(f)document.getElementById("selectedName").textContent=f.name;
-}
-
-function startDrag(e,uid){
-  e.preventDefault();
-  e.stopPropagation();
-  selectFurniture(uid);
-  const f=current().furniture.find(x=>x.uid===uid);
-  const stage=document.getElementById("stage");
-  const rect=stage.getBoundingClientRect();
-  drag={uid,rect};
-  e.currentTarget.setPointerCapture(e.pointerId);
-  e.currentTarget.addEventListener("pointermove",moveFurniture);
-  e.currentTarget.addEventListener("pointerup",stopDrag,{once:true});
-  e.currentTarget.addEventListener("pointercancel",stopDrag,{once:true});
-}
-
-function moveFurniture(e){
-  if(!drag)return;
-  const f=current().furniture.find(x=>x.uid===drag.uid);
-  if(!f)return;
-  f.x=Math.max(4,Math.min(96,((e.clientX-drag.rect.left)/drag.rect.width)*100));
-  f.y=Math.max(8,Math.min(96,((e.clientY-drag.rect.top)/drag.rect.height)*100));
-  renderFurniture();
-}
-
-function stopDrag(){drag=null}
-
-function resizeSelected(amount){
-  const f=current().furniture.find(x=>x.uid===selectedId);
-  if(f){f.size=Math.max(25,Math.min(110,f.size+amount));renderFurniture()}
-}
-
-function rotateSelected(){
-  const f=current().furniture.find(x=>x.uid===selectedId);
-  if(f){f.rotation=(f.rotation+15)%360;renderFurniture()}
-}
-
-function deleteSelected(){
-  current().furniture=current().furniture.filter(x=>x.uid!==selectedId);
-  selectedId=null;renderFurniture();
-}
-
-function clearFurniture(){
-  if(!confirm("Remove all furniture from this room?"))return;
-  current().furniture=[];
-  selectedId=null;renderFurniture();
-}
-
-function changeWall(color){
-  current().wall=color;
-  renderRoom();
-}
-
-function toggleDecor(){
-  current().decor.window=document.getElementById("showWindow").checked;
-  current().decor.art=document.getElementById("showArt").checked;
-  current().decor.rug=document.getElementById("showRug").checked;
-  renderRoom();
-}
-
-function renameRoom(name){
-  if(!name.trim())return;
-  current().name=name.trim().slice(0,24);
-  renderTabs();
-}
-
-function switchRoom(i){
-  activeRoom=i;selectedId=null;renderRoom();
-}
-
-function addRoom(){
-  if(rooms.length>=8){toast("You can create up to 8 rooms!");return}
-  rooms.push(makeRoom("New Room "+(rooms.length+1)));
-  activeRoom=rooms.length-1;
-  selectedId=null;
-  renderRoom();
-  toast("Your new room is ready!");
-}
-
-function setView(mode){
-  viewMode=mode;
-  const stage=document.getElementById("stage");
-  stage.style.perspective=mode==="3d"?"900px":"none";
-  document.getElementById("backWall").style.transform=mode==="3d"?"perspective(900px) rotateX(0deg)":"none";
-  document.querySelector(".floor").style.filter=mode==="3d"?"brightness(.94)":"none";
-  document.querySelectorAll(".tool-btn").forEach(b=>b.classList.remove("dark"));
-  event.target.classList.add("dark");
-}
-
-function saveDesign(){
-  try{
-    localStorage.setItem("dreamRoomDesigns",JSON.stringify(rooms));
-    toast("Your designs have been saved on this device! ✓");
-  }catch(e){toast("Could not save. Your browser storage may be full.")}
-}
-
-function openPremium(){
-  document.getElementById("premiumModal").classList.add("open");
-}
-function closeModal(){
-  document.getElementById("premiumModal").classList.remove("open");
-}
-
-function toast(message){
-  const el=document.getElementById("toast");
-  el.textContent=message;el.classList.add("show");
-  clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
-}
-
-function downloadSVG(){
-  const r=current();
-  const w=1000,h=650,wallHeight=440;
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
-  const furniture=r.furniture.map(f=>{
-    const x=f.x*w/100,y=f.y*h/100;
-    return `<g transform="translate(${x} ${y}) rotate(${f.rotation})">
-      <text x="0" y="0" font-size="${f.size*1.2}" text-anchor="middle">${esc(f.emoji)}</text>
-      <text x="0" y="35" font-size="17" text-anchor="middle" fill="#554c40">${esc(f.name)}</text>
-    </g>`;
-  }).join("");
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-    <rect width="${w}" height="${wallHeight}" fill="${r.wall}"/>
-    <rect y="${wallHeight}" width="${w}" height="${h-wallHeight}" fill="#cdb394"/>
-    ${r.decor.window?'<rect x="730" y="65" width="180" height="250" fill="#c4dce2" stroke="white" stroke-width="15"/>':''}
-    ${r.decor.art?'<rect x="90" y="90" width="150" height="150" fill="#d9c4a2" stroke="#f6efe1" stroke-width="16"/><text x="165" y="190" font-size="65" text-anchor="middle">✿</text>':''}
-    ${r.decor.rug?'<ellipse cx="500" cy="555" rx="290" ry="75" fill="#eee5d8" stroke="#d4c4aa" stroke-width="8"/>':''}
-    ${furniture}
-    <text x="30" y="40" font-size="22" fill="#554c40">${esc(r.name)}</text>
-    </svg>`;
-  return svg;
-}
-
-function downloadPNG(){
-  const svg=downloadSVG();
-  const blob=new Blob([svg],{type:"image/svg+xml;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const img=new Image();
-  img.onload=()=>{
-    const canvas=document.createElement("canvas");
-    canvas.width=1000;canvas.height=650;
-    const ctx=canvas.getContext("2d");
-    ctx.drawImage(img,0,0);
-    URL.revokeObjectURL(url);
-    canvas.toBlob(png=>{
-      const link=document.createElement("a");
-      const pngUrl=URL.createObjectURL(png);
-      link.href=pngUrl;
-      link.download=current().name.replace(/[^a-z0-9]/gi,"-")+".png";
-      link.click();
-      URL.revokeObjectURL(pngUrl);
-      toast("Your room picture is downloaded!");
-    },"image/png");
-  };
-  img.onerror=()=>{URL.revokeObjectURL(url);toast("Download failed. Please try again.")};
-  img.src=url;
-}
-
-// Load previously saved rooms, if available.
-try{
-  const saved=localStorage.getItem("dreamRoomDesigns");
-  if(saved){
-    const parsed=JSON.parse(saved);
-    if(Array.isArray(parsed)&&parsed.length&&parsed.length<=8){
-      rooms=parsed.map(r=>({
-        name:String(r.name||"My Room").slice(0,24),
-        wall:/^#[0-9a-f]{6}$/i.test(r.wall)?r.wall:"#e9dfd1",
-        decor:{window:true,art:true,rug:true,...r.decor},
-        furniture:Array.isArray(r.furniture)?r.furniture:[]
-      }));
-    }
+renderer.domElement.addEventListener('pointerdown',e=>{
+ setMouse(e);
+ const hits=raycaster.intersectObjects(furnitureGroup.children,true);
+ if(hits.length){
+  let obj=hits[0].object;
+  while(obj.parent!==furnitureGroup&&obj.parent)obj=obj.parent;
+  if(obj.parent===furnitureGroup){
+   select(obj);
+   const point=raycaster.ray.intersectPlane(groundPlane,intersection);
+   if(point){
+    dragOffset.copy(obj.position).sub(point);
+    dragging=true;
+    controls.enabled=false;
+    renderer.domElement.setPointerCapture(e.pointerId);
+   }
   }
-}catch(e){console.log("Starting with new rooms")}
+ }else{
+  select(null);
+ }
+});
+renderer.domElement.addEventListener('pointermove',e=>{
+ if(!dragging||!selected)return;
+ setMouse(e);
+ const point=raycaster.ray.intersectPlane(groundPlane,intersection);
+ if(point){
+  selected.position.x=THREE.MathUtils.clamp(point.x+dragOffset.x,-4.3,4.3);
+  selected.position.z=THREE.MathUtils.clamp(point.z+dragOffset.z,-3.8,3.8);
+  syncData();
+ }
+});
+function stopDrag(){
+ dragging=false;
+ controls.enabled=true;
+}
+renderer.domElement.addEventListener('pointerup',stopDrag);
+renderer.domElement.addEventListener('pointercancel',stopDrag);
 
-renderCatalog();
-renderShop();
-renderRoom();
+function save(){
+ storeRoom();
+ try{
+  localStorage.setItem('dream3dRooms',JSON.stringify(rooms));
+  localStorage.setItem('dream3dActive',String(activeRoom));
+  showToast('Designs saved on this device! ✓');
+ }catch(e){showToast('Could not save your designs.')}
+}
+function downloadImage(){
+ renderer.render(scene,camera);
+ const link=document.createElement('a');
+ link.download=(rooms[activeRoom].name||'Dream Room').replace(/[^a-z0-9]/gi,'-')+'.png';
+ link.href=renderer.domElement.toDataURL('image/png');
+ link.click();
+ showToast('Room image downloaded!');
+}
+
+function showToast(msg){
+ const t=$('toast');
+ t.textContent=msg;t.classList.add('show');
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+function resize(){
+ const w=$('viewport').clientWidth;
+ const h=$('viewport').clientHeight;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h);
+}
+new ResizeObserver(resize).observe($('viewport'));
+
+try{
+ const saved=JSON.parse(localStorage.getItem('dream3dRooms')||'null');
+ if(Array.isArray(saved)&&saved.length&&saved.length<=8){
+  rooms=saved.map(r=>({
+   name:String(r.name||'My Room').slice(0,25),
+   wall:/^#[0-9a-f]{6}$/i.test(r.wall)?r.wall:'#e8dfd2',
+   floor:['wood','dark','marble','grey'].includes(r.floor)?r.floor:'wood',
+   furniture:Array.isArray(r.furniture)?r.furniture:[]
+  }));
+  activeRoom=Math.min(Number(localStorage.getItem('dream3dActive'))||0,rooms.length-1);
+ }
+}catch(e){}
+
+if(!rooms.length)rooms=[{name:'My Bedroom',wall:'#e8dfd2',floor:'wood',furniture:[]}];
+
+buildRoom();
+renderCatalogue();
+renderColors();
+addTabs();
+loadRoom();
+resize();
+
+function animate(){
+ requestAnimationFrame(animate);
+ controls.update();
+ renderer.render(scene,camera);
+}
+animate();
 </script>
 </body>
 </html>
