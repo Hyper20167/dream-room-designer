@@ -4,766 +4,762 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dream Room | 3D Interior Studio</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+<title>Dream Room Designer</title>
 
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<style>
 *{box-sizing:border-box}
-body{margin:0;background:#f6f4ef;color:#28251f;font-family:'DM Sans',sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{height:70px;background:white;border-bottom:1px solid #e9e3d8;display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:relative;z-index:5}
-.logo{font:700 23px 'Playfair Display',serif;letter-spacing:1px}
-.logo span{color:#b49360}
-.header-actions{display:flex;gap:9px}
-button{border-radius:8px}
-.dark{background:#292720;color:white;border:0;padding:11px 16px}
-.gold{background:#b49360;color:white;border:0;padding:11px 16px}
-.light{background:white;color:#38342e;border:1px solid #e8e2d8;padding:10px 13px}
-button:hover{filter:brightness(.93)}
-main{max-width:1500px;margin:auto;padding:25px 3%}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
-.eyebrow{font-size:10px;letter-spacing:3px;color:#b49360;font-weight:800}
-h1,h2,h3{font-family:'Playfair Display',serif}
-h1{font-size:36px;font-weight:600;margin:7px 0}
-.muted{color:#8c877d;font-size:13px}
-.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}
-.panel{background:white;border:1px solid #e9e3d8;border-radius:13px;padding:17px;margin-bottom:14px}
-.panel h3{font-size:19px;margin:0 0 13px}
-.label{font-size:10px;letter-spacing:1.5px;color:#928b80;font-weight:800;margin:17px 0 9px}
-.colors{display:flex;gap:8px;flex-wrap:wrap}
-.color{width:28px;height:28px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #ddd}
-.color.active{box-shadow:0 0 0 2px #b49360}
-input[type=color]{width:100%;height:38px;border:1px solid #eee;border-radius:7px}
-.catalog{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.item{border:1px solid #eee9e1;background:#faf9f6;padding:10px 4px;border-radius:8px;text-align:center;color:#38342e}
-.item:hover{border-color:#b49360}
-.item span{display:block;font-size:24px;margin-bottom:5px}
-.item strong{font-size:11px}
-.item small{display:block;font-size:10px;color:#999;margin-top:3px}
-.workspace{min-width:0}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px}
-.toolbar div{display:flex;gap:7px;flex-wrap:wrap}
-#viewport{width:100%;height:540px;background:#dedbd3;border-radius:12px;overflow:hidden;position:relative}
-#viewport canvas{display:block;width:100%;height:100%}
-.hint{font-size:11px;color:#8b857a;padding:11px 2px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
-.tab{background:white;border:1px solid #e8e2d8;padding:9px 14px;color:#777}
-.tab.active{background:#292720;color:white}
-.selected{background:white;border:1px solid #e8e2d8;padding:12px;border-radius:10px;display:none;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.selected.show{display:flex}
-.selected span{font-size:12px;color:#777;margin-right:auto}
-.selected button{background:#f7f5f0;border:1px solid #eee;padding:8px 11px;font-size:12px}
-.shop{margin-top:28px}
-.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
-.shop-card{background:white;border:1px solid #e9e3d8;border-radius:12px;padding:13px;text-align:center}
-.shop-card .picture{background:#f6f2eb;border-radius:9px;font-size:38px;padding:15px}
-.shop-card h4{font-size:13px;margin:10px 0 4px}
-.shop-card p{font-size:11px;color:#999}
-.shop-card button{background:#292720;color:white;border:0;padding:8px 12px;font-size:11px}
-footer{text-align:center;color:#999;padding:30px;font-size:11px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#292720;color:white;padding:12px 19px;border-radius:9px;z-index:20;opacity:0;transition:.2s;pointer-events:none}
-.toast.show{opacity:1}
-@media(max-width:850px){
- .layout{grid-template-columns:1fr}
- #viewport{height:430px}
- .shop-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:500px){
- header{padding:0 3%}.logo{font-size:18px}
- .header-actions .light{display:none}
- main{padding:18px 3%}
- h1{font-size:28px}
- #viewport{height:360px}
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f1ec;color:#29231f}
+header{background:#29231f;color:white;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-family:Georgia,serif;font-size:25px}
+header span{color:#d9bd91;font-size:13px}
+button,select,input{font:inherit}
+button{border:0;border-radius:9px;padding:10px 13px;background:#a77b4d;color:white;cursor:pointer;font-weight:bold}
+button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#eee5da;color:#45382c}
+.danger{background:#a94444}
+main{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 70px)}
+aside{background:white;padding:18px;border-right:1px solid #e4dcd2;overflow:auto}
+h2{font-family:Georgia,serif;font-size:18px;margin:5px 0 13px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#92734f;margin:20px 0 10px}
+.section{padding-bottom:15px;border-bottom:1px solid #eee7df;margin-bottom:15px}
+button.wide{width:100%;margin:4px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.grid button{font-size:12px;padding:10px 5px}
+select{width:100%;padding:10px;border:1px solid #ddd2c5;border-radius:8px;background:#fff}
+input[type=color]{width:100%;height:40px;border:0;background:none;cursor:pointer}
+.stage{padding:18px;min-width:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar-left,.toolbar-right{display:flex;gap:7px;flex-wrap:wrap}
+#roomName{font-family:Georgia,serif;font-size:22px;font-weight:bold}
+#view{width:100%;height:min(68vh,650px);min-height:390px;background:#e9e2d9;border-radius:15px;overflow:hidden;position:relative;box-shadow:0 8px 30px #49351b18}
+#view canvas{display:block;width:100%;height:100%}
+.hint{font-size:12px;color:#766d64;margin-top:10px}
+.selection{background:#faf6f0;padding:12px;border-radius:10px;font-size:13px;line-height:1.6}
+.status{font-size:12px;color:#6d655c;margin-top:8px;min-height:16px}
+@media(max-width:750px){main{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #ddd}.stage{padding:12px}#view{height:55vh;min-height:330px}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
-  <div class="logo">DREAM<span>.</span>ROOM</div>
-  <div class="header-actions">
-    <button class="light" onclick="save()">Save design</button>
-    <button class="gold" onclick="downloadImage()">Download ↓</button>
+  <div>
+    <h1>✦ Dream Room Designer</h1>
+    <span>CREATE A ROOM YOU LOVE</span>
+  </div>
+  <div>
+    <button id="saveBtn">Save Design</button>
+    <button id="downloadBtn" class="secondary">Download Picture</button>
   </div>
 </header>
 
 <main>
-  <div class="heading">
-    <div>
-      <div class="eyebrow">YOUR PERSONAL DESIGN STUDIO</div>
-      <h1>Design your dream space.</h1>
-      <div class="muted">Create beautiful rooms in a realistic 3D world.</div>
+<aside>
+  <div class="section">
+    <h2>My Room</h2>
+    <select id="roomSelect"></select>
+    <button class="wide" id="newRoomBtn">＋ Create New Room</button>
+    <button class="wide secondary" id="renameRoomBtn">Rename Room</button>
+  </div>
+
+  <div class="section">
+    <h3>Wall Colours</h3>
+    <input type="color" id="wallColor" value="#eee4d6">
+    <div class="grid">
+      <button class="secondary" data-wall="#eee4d6">Cream</button>
+      <button class="secondary" data-wall="#d9dce8">Soft Blue</button>
+      <button class="secondary" data-wall="#d9c7b9">Beige</button>
+      <button class="secondary" data-wall="#d8c9df">Lavender</button>
+      <button class="secondary" data-wall="#d1d9cf">Sage</button>
+      <button class="secondary" data-wall="#ffffff">White</button>
     </div>
-    <button class="dark" onclick="newRoom()">＋ New room</button>
   </div>
 
-  <div class="tabs" id="tabs"></div>
-
-  <div class="layout">
-    <aside>
-      <div class="panel">
-        <h3>Room design</h3>
-        <div class="label">WALL COLOUR</div>
-        <div class="colors" id="colors"></div>
-        <input type="color" id="wallPicker" value="#e8dfd2" onchange="setWall(this.value)">
-        <div class="label">FLOOR MATERIAL</div>
-        <select id="floorPicker" onchange="setFloor(this.value)" style="width:100%;padding:10px;border:1px solid #e9e3d8;border-radius:8px">
-          <option value="wood">Natural oak</option>
-          <option value="dark">Dark walnut</option>
-          <option value="marble">White marble</option>
-          <option value="grey">Grey stone</option>
-        </select>
-        <div class="label">ROOM NAME</div>
-        <input id="roomName" maxlength="25" onchange="renameRoom(this.value)" style="width:100%;padding:10px;border:1px solid #e9e3d8;border-radius:8px">
-      </div>
-
-      <div class="panel">
-        <h3>Furniture library</h3>
-        <p class="muted">Select furniture to add it to your room.</p>
-        <div class="label">BEDROOM</div>
-        <div class="catalog" id="bedroom"></div>
-        <div class="label">LIVING ROOM</div>
-        <div class="catalog" id="living"></div>
-        <div class="label">DECORATION</div>
-        <div class="catalog" id="decor"></div>
-      </div>
-    </aside>
-
-    <section class="workspace">
-      <div class="toolbar">
-        <div>
-          <button class="dark" onclick="cameraView('3d')">◇ 3D View</button>
-          <button class="light" onclick="cameraView('top')">▦ Top View</button>
-          <button class="light" onclick="cameraView('front')">▣ Front View</button>
-        </div>
-        <div>
-          <button class="light" onclick="removeAll()">Clear</button>
-          <button class="light" onclick="save()">Save</button>
-        </div>
-      </div>
-
-      <div id="viewport"></div>
-      <div class="hint">🖱️ Drag furniture to move it · Drag the background to rotate your camera · Scroll to zoom</div>
-
-      <div class="selected" id="selected">
-        <span id="selectedName">Selected furniture</span>
-        <button onclick="rotateItem()">↻ Rotate</button>
-        <button onclick="resizeItem(-0.1)">− Smaller</button>
-        <button onclick="resizeItem(0.1)">＋ Bigger</button>
-        <button onclick="deleteItem()">✕ Remove</button>
-      </div>
-    </section>
+  <div class="section">
+    <h3>Floor Materials</h3>
+    <select id="floorMaterial">
+      <option value="wood">Natural Wood</option>
+      <option value="darkwood">Dark Wood</option>
+      <option value="marble">White Marble</option>
+      <option value="tile">Cream Tiles</option>
+      <option value="grey">Grey Stone</option>
+      <option value="carpet">Soft Carpet</option>
+    </select>
   </div>
 
-  <section class="shop">
-    <div class="eyebrow">THE DREAM COLLECTION</div>
-    <h2 style="font-size:29px;font-weight:500;margin:8px 0">Premium furniture shop</h2>
-    <p class="muted">Discover exclusive furniture for your dream home.</p>
-    <div class="shop-grid" id="shop"></div>
-  </section>
+  <div class="section">
+    <h3>Add Furniture</h3>
+    <div class="grid" id="furnitureButtons">
+      <button data-item="bed">🛏️ Bed</button>
+      <button data-item="sofa">🛋️ Sofa</button>
+      <button data-item="chair">🪑 Chair</button>
+      <button data-item="desk">🖥️ Desk</button>
+      <button data-item="table">◻️ Table</button>
+      <button data-item="wardrobe">🚪 Wardrobe</button>
+      <button data-item="bookshelf">📚 Bookshelf</button>
+      <button data-item="plant">🪴 Plant</button>
+      <button data-item="lamp">💡 Lamp</button>
+      <button data-item="rug">▧ Rug</button>
+      <button data-item="nightstand">🗄️ Nightstand</button>
+      <button data-item="tv">📺 TV</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Selected Furniture</h3>
+    <div class="selection" id="selectionInfo">Click a piece of furniture in your room to select it.</div>
+    <button class="wide" id="rotateBtn" disabled>⟳ Rotate</button>
+    <div class="grid">
+      <button class="secondary" id="smallerBtn" disabled>− Smaller</button>
+      <button class="secondary" id="biggerBtn" disabled>＋ Bigger</button>
+    </div>
+    <button class="wide danger" id="removeBtn" disabled>✕ Remove Furniture</button>
+    <button class="wide secondary" id="deselectBtn">Deselect</button>
+  </div>
+
+  <div class="section">
+    <h3>Premium Furniture Shop</h3>
+    <p style="font-size:12px;color:#766d64">Explore these extra design ideas. More furniture is coming soon!</p>
+    <button class="wide secondary" id="premiumBtn">✦ Explore Premium Collection</button>
+  </div>
+  <div class="status" id="status"></div>
+</aside>
+
+<section class="stage">
+  <div class="toolbar">
+    <div>
+      <div id="roomName">My Dream Bedroom</div>
+      <div class="hint">Click furniture to select it. Drag furniture to move it.</div>
+    </div>
+    <div class="toolbar-right">
+      <button class="secondary" id="orbitBtn">3D View</button>
+      <button class="secondary" id="topBtn">Top View</button>
+      <button class="secondary" id="frontBtn">Front View</button>
+    </div>
+  </div>
+  <div id="view"></div>
+  <p class="hint">Tip: Use your mouse to look around the room. Scroll to zoom in and out.</p>
+</section>
 </main>
 
-<footer>© DREAM.ROOM STUDIO · Imagine it. Design it. Love it.</footer>
-<div class="toast" id="toast"></div>
-
-<script type="importmap">
-{
- "imports":{
-   "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-   "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
- }
-}
-</script>
-
 <script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as THREE from "three";
 
-const $=id=>document.getElementById(id);
-const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
-$('viewport').appendChild(renderer.domElement);
+const view = document.getElementById("view");
+const statusBox = document.getElementById("status");
+const selectionInfo = document.getElementById("selectionInfo");
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color('#d8d6d0');
+let scene, camera, renderer, raycaster, mouse;
+let selected = null;
+let roomObjects = [];
+let rooms = [];
+let currentRoom = 0;
+let wallColor = "#eee4d6";
+let floorType = "wood";
+let dragging = false;
+let pointerDown = null;
+let dragOffset = new THREE.Vector3();
+let cameraMode = "orbit";
+let cameraTarget = new THREE.Vector3(0, 1.3, 0);
 
-const camera=new THREE.PerspectiveCamera(42,1,0.1,100);
-camera.position.set(12,10,15);
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(10, 10),
+  new THREE.MeshStandardMaterial({color:"#b88b5c", roughness:0.85})
+);
+floor.rotation.x = -Math.PI/2;
+floor.position.y = 0;
 
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.target.set(0,1.3,0);
-controls.enableDamping=true;
-controls.maxPolarAngle=Math.PI/2.03;
-controls.minDistance=7;
-controls.maxDistance=24;
-
-scene.add(new THREE.HemisphereLight(0xfff7e9,0x8d8273,2));
-
-const sun=new THREE.DirectionalLight(0xfff3df,3.2);
-sun.position.set(-5,12,8);
-sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);
-sun.shadow.camera.left=-12;
-sun.shadow.camera.right=12;
-sun.shadow.camera.top=12;
-sun.shadow.camera.bottom=-12;
-scene.add(sun);
-
-const fill=new THREE.DirectionalLight(0xdce8ff,0.7);
-fill.position.set(7,5,-6);
-scene.add(fill);
-
-const roomGroup=new THREE.Group();
-scene.add(roomGroup);
-const furnitureGroup=new THREE.Group();
-scene.add(furnitureGroup);
-
-const raycaster=new THREE.Raycaster();
-const mouse=new THREE.Vector2();
-const groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
-const intersection=new THREE.Vector3();
-
-let wallColor='#e8dfd2';
-let floorType='wood';
-let selected=null;
-let dragging=false;
-let dragOffset=new THREE.Vector3();
-let activeRoom=0;
-let rooms=[];
-let furnitureData=[];
-
-const palettes=['#e8dfd2','#eee4e5','#dce5dc','#dce4ef','#e8e0f2','#f2e8ce','#c9c1b5','#ffffff','#b8a7a0','#d0d7ce'];
-
-function material(color,roughness=.8){
- return new THREE.MeshStandardMaterial({color,roughness});
-}
-function box(parent,x,y,z,w,h,d,color,opts={}){
- const mesh=new THREE.Mesh(
-   new THREE.BoxGeometry(w,h,d),
-   material(color,opts.roughness??.8)
- );
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- mesh.receiveShadow=true;
- parent.add(mesh);
- return mesh;
-}
-function cylinder(parent,x,y,z,r1,r2,h,color){
- const mesh=new THREE.Mesh(
-   new THREE.CylinderGeometry(r1,r2,h,24),
-   material(color)
- );
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- parent.add(mesh);
- return mesh;
-}
-function sphere(parent,x,y,z,r,color){
- const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),material(color));
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- parent.add(mesh);
- return mesh;
+function say(message){
+  statusBox.textContent = message;
 }
 
-function floorMaterial(){
- const options={
-  wood:'#b68e66',dark:'#654b38',marble:'#e3ded3',grey:'#92918d'
- };
- return options[floorType]||options.wood;
+function makeMaterial(color, roughness=0.75){
+  return new THREE.MeshStandardMaterial({color, roughness});
+}
+
+function addBox(parent, name, x,y,z, sx,sy,sz, color, roughness=0.8){
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(sx,sy,sz),
+    makeMaterial(color,roughness)
+  );
+  mesh.position.set(x,y,z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  mesh.name = name;
+  parent.add(mesh);
+  return mesh;
+}
+
+function makeFloorTexture(type){
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+
+  const colors = {
+    wood:["#b98a5d","#c99b6b"],
+    darkwood:["#69432d","#80563a"],
+    marble:["#e8e4dd","#d8d1c5"],
+    tile:["#d7c7ad","#cbb99e"],
+    grey:["#858581","#999995"],
+    carpet:["#b9a995","#c5b6a3"]
+  };
+  const pair = colors[type] || colors.wood;
+  ctx.fillStyle = pair[0];
+  ctx.fillRect(0,0,512,512);
+
+  if(type==="wood" || type==="darkwood"){
+    for(let y=0;y<512;y+=64){
+      ctx.fillStyle=pair[y/64%2];
+      ctx.fillRect(0,y,512,62);
+      ctx.strokeStyle="#513a2b55";
+      ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(0,y+62);ctx.lineTo(512,y+62);ctx.stroke();
+      for(let x=20;x<512;x+=110){
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+62);ctx.stroke();
+      }
+      for(let i=0;i<9;i++){
+        ctx.strokeStyle="#ffffff18";
+        ctx.beginPath();ctx.moveTo(0,y+i*7);ctx.lineTo(512,y+i*7);ctx.stroke();
+      }
+    }
+  } else if(type==="tile" || type==="marble" || type==="grey"){
+    ctx.strokeStyle="#77777755";
+    ctx.lineWidth=4;
+    for(let x=0;x<=512;x+=128){
+      ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,512);ctx.stroke();
+    }
+    for(let y=0;y<=512;y+=128){
+      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(512,y);ctx.stroke();
+    }
+    if(type==="marble"){
+      for(let i=0;i<35;i++){
+        ctx.strokeStyle="#9b999555";
+        ctx.lineWidth=1+Math.random()*2;
+        ctx.beginPath();
+        let x=Math.random()*512,y=Math.random()*512;
+        ctx.moveTo(x,y);
+        ctx.bezierCurveTo(x+40,y-20,x-25,y+35,x+70,y+70);
+        ctx.stroke();
+      }
+    }
+  } else {
+    for(let i=0;i<1800;i++){
+      ctx.fillStyle=i%2?"#ffffff12":"#66554412";
+      ctx.fillRect(Math.random()*512,Math.random()*512,2,2);
+    }
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(2,2);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function setFloor(type){
+  floorType = type;
+  floor.material.map = makeFloorTexture(type);
+  floor.material.color.set("#ffffff");
+  floor.material.needsUpdate = true;
+  saveCurrentRoom();
+  say("Floor changed to " + type + "!");
 }
 
 function buildRoom(){
- while(roomGroup.children.length)roomGroup.remove(roomGroup.children[0]);
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color("#e9e2d9");
 
- const floor=box(roomGroup,0,-.12,0,10,.24,9,floorMaterial());
- floor.receiveShadow=true;
+  camera = new THREE.PerspectiveCamera(45,1,0.1,100);
+  camera.position.set(10,8,11);
+  camera.lookAt(cameraTarget);
 
- // Floorboard detail
- if(floorType==='wood'||floorType==='dark'){
-  for(let z=-4.2;z<4.5;z+=.55){
-   box(roomGroup,0,.006,z,9.98,.008,.012,floorType==='dark'?'#4d382b':'#916c4e');
-  }
- }
+  scene.add(new THREE.HemisphereLight(0xffffff,0x9a8067,2.0));
 
- // Three walls create an open-front 3D room.
- const wallMat=material(wallColor);
- const back=new THREE.Mesh(new THREE.BoxGeometry(10,5,.22),wallMat);
- back.position.set(0,2.5,-4.5);
- back.castShadow=true;back.receiveShadow=true;
- roomGroup.add(back);
+  const sunlight = new THREE.DirectionalLight(0xffffff,2.4);
+  sunlight.position.set(-5,10,7);
+  sunlight.castShadow = true;
+  sunlight.shadow.mapSize.set(2048,2048);
+  scene.add(sunlight);
 
- const left=new THREE.Mesh(new THREE.BoxGeometry(.22,5,9),material(wallColor));
- left.position.set(-5,2.5,0);
- left.castShadow=true;left.receiveShadow=true;
- roomGroup.add(left);
+  floor.material = new THREE.MeshStandardMaterial({
+    map:makeFloorTexture(floorType),
+    roughness:0.85
+  });
+  scene.add(floor);
 
- const right=new THREE.Mesh(new THREE.BoxGeometry(.22,5,9),material(wallColor));
- right.position.set(5,2.5,0);
- right.castShadow=true;right.receiveShadow=true;
- roomGroup.add(right);
+  const backWall = addBox(scene,"Back wall",0,2.5,-5,10,5,0.18,wallColor);
+  const leftWall = addBox(scene,"Left wall",-5,2.5,0,0.18,5,10,wallColor);
+  backWall.material.side = THREE.DoubleSide;
+  leftWall.material.side = THREE.DoubleSide;
 
- // Skirting boards
- box(roomGroup,0,.12,-4.36,9.9,.22,.08,'#f5f0e7');
- box(roomGroup,-4.86,.12,0,.08,.22,8.9,'#f5f0e7');
- box(roomGroup,4.86,.12,0,.08,.22,8.9,'#f5f0e7');
+  // Skirting boards
+  addBox(scene,"Back skirting",0,0.12,-4.88,10,0.24,0.12,"#ffffff");
+  addBox(scene,"Left skirting",-4.88,0.12,0,0.12,0.24,10,"#ffffff");
 
- // Back-wall window
- const frame=box(roomGroup,2.7,2.8,-4.35,2.5,2.4,.12,'#f6f2e9');
- const glass=box(roomGroup,2.7,2.8,-4.27,2.2,2.1,.035,'#b6d5e1');
- glass.material.metalness=.1;
- box(roomGroup,2.7,2.8,-4.23,.055,2.15,.04,'#f8f5ed');
- box(roomGroup,2.7,2.8,-4.22,2.2,.055,.04,'#f8f5ed');
+  // Window on the back wall
+  addBox(scene,"Window frame",-1,2.9,-4.87,2.4,1.7,0.08,"#ffffff");
+  addBox(scene,"Window glass",-1,2.9,-4.81,2.15,1.45,0.035,"#a9d5e8",0.2);
+  addBox(scene,"Window divider",-1,2.9,-4.77,0.06,1.45,0.04,"#ffffff");
+  addBox(scene,"Window crossbar",-1,2.9,-4.77,2.15,0.06,0.04,"#ffffff");
 
- // Window light effect
- const windowLight=new THREE.PointLight(0xffedcf,18,8);
- windowLight.position.set(2.5,3.2,-2.7);
- roomGroup.add(windowLight);
+  // A simple ceiling light
+  const bulb = new THREE.PointLight(0xffe7c5,45,18);
+  bulb.position.set(0,4.4,0);
+  scene.add(bulb);
 
- // Wall artwork
- box(roomGroup,-2.7,3,-4.34,1.45,1.55,.12,'#8c694b');
- box(roomGroup,-2.7,3,-4.25,1.22,1.32,.06,'#e9dfd1');
- sphere(roomGroup,-2.7,3,-4.19,.38,'#c49c72');
+  // Decorative artwork
+  addBox(scene,"Picture frame",2.8,3.1,-4.87,1.3,1.1,0.08,"#8d6946");
+  addBox(scene,"Picture",2.8,3.1,-4.81,1.12,0.92,0.035,"#d9c4a6");
+
+  raycaster = new THREE.Raycaster();
+  mouse = new THREE.Vector2();
 }
-
-const catalogue=[
- {id:'bed',name:'Luxury bed',emoji:'🛏️',category:'bedroom'},
- {id:'nightstand',name:'Nightstand',emoji:'🗄️',category:'bedroom'},
- {id:'wardrobe',name:'Wardrobe',emoji:'🚪',category:'bedroom'},
- {id:'desk',name:'Study desk',emoji:'🖥️',category:'bedroom'},
- {id:'sofa',name:'Designer sofa',emoji:'🛋️',category:'living'},
- {id:'chair',name:'Armchair',emoji:'🪑',category:'living'},
- {id:'table',name:'Coffee table',emoji:'🪵',category:'living'},
- {id:'tv',name:'TV stand',emoji:'📺',category:'living'},
- {id:'plant',name:'Indoor plant',emoji:'🪴',category:'decor'},
- {id:'lamp',name:'Floor lamp',emoji:'💡',category:'decor'},
- {id:'bookshelf',name:'Bookshelf',emoji:'📚',category:'decor'},
- {id:'vase',name:'Flower vase',emoji:'🏺',category:'decor'}
-];
 
 function createFurniture(type){
- const group=new THREE.Group();
- const wood=material('#a77d55');
- const white=material('#eee9df');
- const cream=material('#d7c6ac');
- const dark=material('#4a4038');
+  const group = new THREE.Group();
+  group.userData.type = type;
+  group.userData.label = type.charAt(0).toUpperCase()+type.slice(1);
+  const wood="#9b704b", pale="#e7d8c5", dark="#453b35";
 
- function b(x,y,z,w,h,d,mat){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
-  m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;
-  group.add(m);return m;
- }
- function leg(x,z,height,color='#6b503a'){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(.09,height,.09),material(color));
-  m.position.set(x,height/2,z);m.castShadow=true;group.add(m);
- }
+  switch(type){
+    case "bed":
+      addBox(group,"Bed base",0,0.3,0,2.5,0.45,3.2,wood);
+      addBox(group,"Mattress",0,0.62,0.1,2.4,0.25,2.9,"#f2eee8");
+      addBox(group,"Headboard",0,1.1,-1.48,2.5,1.1,0.18,wood);
+      addBox(group,"Pillow left",-0.65,0.82,-0.95,0.85,0.18,0.65,"#ffffff");
+      addBox(group,"Pillow right",0.65,0.82,-0.95,0.85,0.18,0.65,"#ffffff");
+      addBox(group,"Blanket",0,0.79,0.6,2.35,0.12,1.45,"#b8a2bd");
+      break;
+    case "sofa":
+      addBox(group,"Sofa base",0,0.4,0,2.6,0.55,1.1,pale);
+      addBox(group,"Sofa back",0,0.95,-0.42,2.6,1.0,0.28,pale);
+      addBox(group,"Sofa arm left",-1.2,0.75,0,0.25,0.85,1.1,wood);
+      addBox(group,"Sofa arm right",1.2,0.75,0,0.25,0.85,1.1,wood);
+      break;
+    case "chair":
+      addBox(group,"Chair seat",0,0.65,0,1,0.18,1,pale);
+      addBox(group,"Chair back",0,1.2,-0.42,1,1.1,0.16,wood);
+      for(const x of [-0.4,0.4])for(const z of [-0.4,0.4])
+        addBox(group,"Chair leg",x,0.3,z,0.12,0.65,0.12,wood);
+      break;
+    case "desk":
+      addBox(group,"Desk top",0,1,0,2.2,0.16,1.1,wood);
+      for(const x of [-0.9,0.9])
+        addBox(group,"Desk leg",x,0.5,0,0.14,1,0.9,dark);
+      addBox(group,"Desk drawer",0,0.78,-0.3,0.8,0.3,0.65,pale);
+      break;
+    case "table":
+      addBox(group,"Table top",0,0.9,0,1.6,0.16,1.6,wood);
+      for(const x of [-0.65,0.65])for(const z of [-0.65,0.65])
+        addBox(group,"Table leg",x,0.43,z,0.12,0.86,0.12,dark);
+      break;
+    case "wardrobe":
+      addBox(group,"Wardrobe body",0,1.35,0,1.8,2.7,0.85,pale);
+      addBox(group,"Wardrobe door left",-0.44,1.35,0.45,0.84,2.5,0.06,"#c4a27f");
+      addBox(group,"Wardrobe door right",0.44,1.35,0.45,0.84,2.5,0.06,"#c4a27f");
+      addBox(group,"Wardrobe handle left",-0.08,1.35,0.5,0.05,0.25,0.05,dark);
+      addBox(group,"Wardrobe handle right",0.8,1.35,0.5,0.05,0.25,0.05,dark);
+      break;
+    case "bookshelf":
+      addBox(group,"Bookcase",0,1.25,0,1.5,2.5,0.5,wood);
+      for(const y of [0.5,1.15,1.8,2.45])
+        addBox(group,"Shelf",0,y,0.05,1.45,0.07,0.55,pale);
+      for(let i=0;i<8;i++){
+        const h=0.35+(i%3)*0.12;
+        addBox(group,"Book",-.58+i*.16,0.78+h/2,0.02,0.12,h,0.28,
+          ["#9d6c64","#617b76","#d2ae72","#77718b"][i%4]);
+      }
+      break;
+    case "plant":{
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(.28,.22,.55,24),makeMaterial("#b77d58"));
+      pot.position.y=.28;pot.castShadow=true;group.add(pot);
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.9,10),makeMaterial("#55764b"));
+      stem.position.y=.95;group.add(stem);
+      for(let i=0;i<7;i++){
+        const leaf=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),makeMaterial("#537b4c"));
+        leaf.scale.set(1.2,.45,.55);
+        leaf.position.set(Math.sin(i)*.35,1.2+(i%3)*.16,Math.cos(i)*.35);
+        leaf.castShadow=true;group.add(leaf);
+      }
+      break;
+    }
+    case "lamp":{
+      const base=new THREE.Mesh(new THREE.CylinderGeometry(.3,.35,.12,24),makeMaterial(wood));
+      base.position.y=.06;group.add(base);
+      const pole=new THREE.Mesh(new THREE.CylinderGeometry(.045,.05,1.5,16),makeMaterial(dark));
+      pole.position.y=.85;group.add(pole);
+      const shade=new THREE.Mesh(new THREE.CylinderGeometry(.2,.48,.55,24,1,true),makeMaterial("#e6d4b5"));
+      shade.position.y=1.8;group.add(shade);
+      break;
+    }
+    case "rug":
+      addBox(group,"Rug",0,0.035,0,3.3,0.06,2.3,"#a68aa4");
+      break;
+    case "nightstand":
+      addBox(group,"Nightstand",0,0.55,0,1,1.1,0.85,wood);
+      addBox(group,"Nightstand drawer",0,0.8,0.45,0.85,0.35,0.05,pale);
+      addBox(group,"Nightstand drawer 2",0,0.35,0.45,0.85,0.35,0.05,pale);
+      break;
+    case "tv":
+      addBox(group,"TV screen",0,1.3,0,1.8,1.1,0.12,"#17191c",0.2);
+      addBox(group,"TV stand",0,0.5,0,1.4,0.12,0.5,wood);
+      break;
+  }
 
- if(type==='bed'){
-  b(0,.38,0,2.8,.35,3.5,wood);
-  b(0,.62,0,2.65,.32,3.35,white);
-  b(0,.82,-1.43,2.8,1.55,.18,wood);
-  b(-.68,.83,-.65,.9,.2,.65,material('#fff9ef'));
-  b(.68,.83,-.65,.9,.2,.65,material('#fff9ef'));
-  b(0,.82,.45,2.5,.13,1.4,material('#c9b69e'));
-  for(const x of [-1.2,1.2])for(const z of [-1.4,1.4])leg(x,z,.4);
- }
- if(type==='nightstand'){
-  b(0,.55,0,.9,.85,.8,wood);
-  b(0,.72,.415,.72,.28,.035,cream);
-  b(0,.35,.415,.72,.25,.035,cream);
-  cylinder(group,0,.73,.45,.045,.045,.07,'#b49360');
-  for(const x of [-.35,.35])for(const z of [-.3,.3])leg(x,z,.12);
- }
- if(type==='wardrobe'){
-  b(0,1.5,0,1.65,3,.85,wood);
-  b(-.4,1.5,.45,.78,2.85,.035,cream);
-  b(.4,1.5,.45,.78,2.85,.035,cream);
-  for(const x of [-.15,.15]){
-   cylinder(group,x,1.5,.51,.035,.035,.1,'#b49360');
-  }
- }
- if(type==='desk'){
-  b(0,.95,0,2.5,.16,1.15,wood);
-  for(const x of [-1,1])for(const z of [-.42,.42])leg(x,z,.9);
-  b(0,.48,-.47,2.2,.06,.08,dark);
-  const monitor=b(0,1.6,-.32,1.15,.72,.07,dark);
-  b(0,1.18,-.32,.09,.35,.09,wood);
-  b(0,1,-.32,.5,.06,.25,wood);
- }
- if(type==='sofa'){
-  b(0,.45,0,2.9,.55,1.25,wood);
-  b(0,.82,.05,2.7,.65,.45,cream);
-  b(-1.2,.85,-.15,.35,1,.95,material('#b9a68d'));
-  b(1.2,.85,-.15,.35,1,.95,material('#b9a68d'));
-  for(const x of [-1.1,1.1])for(const z of [-.4,.4])leg(x,z,.22);
-  b(-.55,.9,.35,.75,.12,.2,white);
-  b(.55,.9,.35,.75,.12,.2,white);
- }
- if(type==='chair'){
-  b(0,.65,0,.95,.25,.95,wood);
-  b(0,1.2,-.38,.95,1,.18,cream);
-  for(const x of [-.38,.38])for(const z of [-.35,.35])leg(x,z,.65);
- }
- if(type==='table'){
-  b(0,.65,0,2,.16,1.35,wood);
-  for(const x of [-.8,.8])for(const z of [-.48,.48])leg(x,z,.6);
- }
- if(type==='tv'){
-  b(0,.65,0,2.5,1.2,.55,wood);
-  b(0,1.6,-.05,2.25,1.2,.13,dark);
-  b(0,1.6,.025,2.1,1.05,.035,material('#232b30'));
-  b(0,1.6,.05,1.85,.78,.02,material('#4c5d63'));
-  b(0,1.02,-.05,.1,.35,.12,dark);
- }
- if(type==='plant'){
-  cylinder(group,0,.32,0,.35,.24,.6,'#a76e4b');
-  cylinder(group,0,.65,0,.03,.03,.8,'#4f714a');
-  for(let i=0;i<8;i++){
-   const angle=i*Math.PI/4;
-   const leaf=sphere(group,Math.cos(angle)*.35,.85+Math.sin(i)*.1,Math.sin(angle)*.35,.24,'#567e50');
-   leaf.scale.set(.65,1.4,.6);
-  }
- }
- if(type==='lamp'){
-  cylinder(group,0,.08,0,.3,.3,.12,'#b49360');
-  cylinder(group,0,.9,0,.045,.045,1.55,'#9c8467');
-  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.2,.55,.6,32),material('#f3e3bd'));
-  shade.position.y=1.85;shade.castShadow=true;group.add(shade);
-  const light=new THREE.PointLight('#ffdb9a',2,4);
-  light.position.y=1.7;group.add(light);
- }
- if(type==='bookshelf'){
-  b(0,1.5,0,1.5,3,.45,wood);
-  for(let y=.25;y<3;y+=.65){
-   b(0,y,0,1.5,.09,.52,cream);
-   for(let i=0;i<4;i++){
-    const book=b(-.5+i*.28,y+.2,0,.18,.35,.32,
-      [material('#a45d50'),material('#647c70'),material('#d2ae70'),material('#68798d')][i]);
-   }
-  }
- }
- if(type==='vase'){
-  cylinder(group,0,.45,0,.18,.35,.7,'#c4a78b');
-  cylinder(group,0,.85,0,.16,.13,.2,'#c4a78b');
-  for(let i=0;i<4;i++){
-   const angle=i*Math.PI/2;
-   cylinder(group,Math.cos(angle)*.1,1.3,Math.sin(angle)*.1,.018,.018,.9,'#577d4c');
-   sphere(group,Math.cos(angle)*.1,1.75,Math.sin(angle)*.1,.17,'#d29b9a');
-  }
- }
- group.userData.type=type;
- group.userData.name=catalogue.find(x=>x.id===type)?.name||type;
- group.userData.root=true;
- group.traverse(obj=>{obj.castShadow=true;obj.receiveShadow=true});
- return group;
+  group.position.set((Math.random()-.5)*3,0,(Math.random()-.5)*3);
+  group.traverse(obj=>{
+    if(obj.isMesh){
+      obj.castShadow=true;
+      obj.receiveShadow=true;
+    }
+  });
+  group.userData.id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()+Math.random());
+  scene.add(group);
+  roomObjects.push(group);
+  selectObject(group);
+  saveCurrentRoom();
+  say(type+" added!");
 }
 
-function addFurniture(type,x=0,z=1){
- const item=catalogue.find(x=>x.id===type);
- if(!item)return;
- const group=createFurniture(type);
- group.position.set(x,0,z);
- group.userData.uid=crypto.randomUUID();
- furnitureGroup.add(group);
- furnitureData.push({type,x,z,rotation:0,scale:1,uid:group.userData.uid});
- select(group);
- showToast(item.name+' added!');
+function selectObject(object){
+  if(selected) setOutline(selected,false);
+  selected=object;
+  if(selected) setOutline(selected,true);
+  const active=!!selected;
+  document.getElementById("rotateBtn").disabled=!active;
+  document.getElementById("smallerBtn").disabled=!active;
+  document.getElementById("biggerBtn").disabled=!active;
+  document.getElementById("removeBtn").disabled=!active;
+  selectionInfo.textContent=active
+    ? "Selected: "+selected.userData.label+". Use the buttons to change it."
+    : "Click a piece of furniture in your room to select it.";
 }
 
-function select(obj){
- selected=obj;
- $('selected').classList.toggle('show',!!obj);
- if(obj)$('selectedName').textContent=obj.userData.name;
+function setOutline(group,on){
+  group.traverse(obj=>{
+    if(obj.isMesh && obj.material){
+      if(on){
+        if(!obj.userData.oldEmissive){
+          obj.userData.oldEmissive = obj.material.emissive
+            ? obj.material.emissive.getHex() : 0;
+        }
+        if(obj.material.emissive) obj.material.emissive.setHex(0x49331a);
+      } else if(obj.material.emissive){
+        obj.material.emissive.setHex(obj.userData.oldEmissive || 0);
+      }
+    }
+  });
 }
 
-function syncData(){
- furnitureData=furnitureGroup.children.map(g=>({
-  type:g.userData.type,
-  x:g.position.x,
-  z:g.position.z,
-  rotation:g.rotation.y,
-  scale:g.scale.x,
-  uid:g.userData.uid
- }));
+function rotateSelected(){
+  if(!selected)return;
+  selected.rotation.y += Math.PI/4;
+  saveCurrentRoom();
+  say("Furniture rotated!");
 }
-
-function restoreFurniture(){
- furnitureGroup.clear();
- furnitureData.forEach(d=>{
-  const g=createFurniture(d.type);
-  g.position.set(d.x,0,d.z);
-  g.rotation.y=d.rotation||0;
-  g.scale.setScalar(d.scale||1);
-  g.userData.uid=d.uid||crypto.randomUUID();
-  furnitureGroup.add(g);
- });
- select(null);
+function resizeSelected(amount){
+  if(!selected)return;
+  const next=THREE.MathUtils.clamp(selected.scale.x+amount,.35,2.5);
+  selected.scale.setScalar(next);
+  saveCurrentRoom();
+  say(amount>0?"Furniture made bigger!":"Furniture made smaller!");
+}
+function removeSelected(){
+  if(!selected)return;
+  const label=selected.userData.label;
+  scene.remove(selected);
+  roomObjects=roomObjects.filter(o=>o!==selected);
+  selected=null;
+  selectObject(null);
+  saveCurrentRoom();
+  say(label+" removed!");
 }
 
 function setWall(color){
- wallColor=color;
- $('wallPicker').value=color;
- buildRoom();
-}
-function setFloor(type){
- floorType=type;
- buildRoom();
-}
-function cameraView(mode){
- if(mode==='top'){
-  camera.position.set(0,19,.01);
-  controls.target.set(0,0,0);
-  controls.maxPolarAngle=Math.PI;
- }else if(mode==='front'){
-  camera.position.set(0,5,18);
-  controls.target.set(0,1.4,0);
-  controls.maxPolarAngle=Math.PI/2.03;
- }else{
-  camera.position.set(12,10,15);
-  controls.target.set(0,1.3,0);
-  controls.maxPolarAngle=Math.PI/2.03;
- }
- controls.update();
-}
-
-function rotateItem(){
- if(!selected)return;
- selected.rotation.y+=Math.PI/4;
- syncData();
-}
-function resizeItem(n){
- if(!selected)return;
- const scale=THREE.MathUtils.clamp(selected.scale.x+n,.5,1.8);
- selected.scale.setScalar(scale);
- syncData();
-}
-function deleteItem(){
- if(!selected)return;
- furnitureGroup.remove(selected);
- selected=null;
- syncData();
- select(null);
-}
-function removeAll(){
- if(!confirm('Remove all furniture from this room?'))return;
- furnitureGroup.clear();
- furnitureData=[];
- select(null);
-}
-
-function addTabs(){
- $('tabs').innerHTML=rooms.map((r,i)=>
- `<button class="tab ${i===activeRoom?'active':''}" data-room="${i}">${escapeHTML(r.name)}</button>`
- ).join('');
- $('tabs').querySelectorAll('button').forEach(b=>{
-  b.onclick=()=>switchRoom(Number(b.dataset.room));
- });
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function switchRoom(i){
- storeRoom();
- activeRoom=i;
- loadRoom();
-}
-function storeRoom(){
- const r=rooms[activeRoom];
- if(!r)return;
- syncData();
- r.wall=wallColor;
- r.floor=floorType;
- r.furniture=JSON.parse(JSON.stringify(furnitureData));
- r.name=$('roomName').value||r.name;
-}
-function loadRoom(){
- const r=rooms[activeRoom];
- wallColor=r.wall;
- floorType=r.floor;
- furnitureData=JSON.parse(JSON.stringify(r.furniture||[]));
- $('wallPicker').value=wallColor;
- $('floorPicker').value=floorType;
- $('roomName').value=r.name;
- buildRoom();
- restoreFurniture();
- renderColors();
- addTabs();
-}
-function newRoom(){
- if(rooms.length>=8){showToast('Maximum 8 rooms!');return}
- storeRoom();
- rooms.push({name:'New Room '+(rooms.length+1),wall:'#e8dfd2',floor:'wood',furniture:[]});
- activeRoom=rooms.length-1;
- loadRoom();
- showToast('New room created!');
-}
-function renameRoom(name){
- if(name.trim())rooms[activeRoom].name=name.trim().slice(0,25);
- addTabs();
-}
-function renderColors(){
- $('colors').innerHTML=palettes.map(c=>
- `<button class="color ${c===wallColor?'active':''}" style="background:${c}" data-color="${c}" aria-label="Wall colour"></button>`
- ).join('');
- $('colors').querySelectorAll('button').forEach(b=>{
-  b.onclick=()=>{setWall(b.dataset.color);renderColors()};
- });
-}
-
-function renderCatalogue(){
- ['bedroom','living','decor'].forEach(cat=>{
-  $(cat).innerHTML=catalogue.filter(i=>i.category===cat).map(i=>
-   `<button class="item" data-item="${i.id}"><span>${i.emoji}</span><strong>${i.name}</strong><small>＋ Add</small></button>`
-  ).join('');
-  $(cat).querySelectorAll('button').forEach(b=>{
-   b.onclick=()=>addFurniture(b.dataset.item);
+  wallColor=color;
+  document.getElementById("wallColor").value=color;
+  scene.children.forEach(obj=>{
+    if(obj.name==="Back wall"||obj.name==="Left wall"){
+      obj.material.color.set(color);
+    }
   });
- });
+  saveCurrentRoom();
+  say("Wall colour changed!");
 }
 
-const premium=[
- {name:'Royal bed',emoji:'👑'},
- {name:'Luxury sofa',emoji:'🛋️'},
- {name:'Crystal chandelier',emoji:'💎'},
- {name:'Designer piano',emoji:'🎹'}
-];
-$('shop').innerHTML=premium.map(p=>
- `<div class="shop-card">
-  <div class="picture">${p.emoji}</div>
-  <h4>${p.name}</h4>
-  <p>✦ Premium collection</p>
-  <button class="premium-button">View item</button>
- </div>`
-).join('');
-$('shop').querySelectorAll('button').forEach(b=>{
- b.onclick=()=>showToast('Premium demo: ask a parent about future purchases.');
-});
-
-// Furniture selection and dragging
-function setMouse(e){
- const rect=renderer.domElement.getBoundingClientRect();
- mouse.x=((e.clientX-rect.left)/rect.width)*2-1;
- mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;
- raycaster.setFromCamera(mouse,camera);
+function getRoomData(){
+  return {
+    name:rooms[currentRoom]?.name || "My Room",
+    wallColor,
+    floorType,
+    objects:roomObjects.map(o=>({
+      type:o.userData.type,
+      position:o.position.toArray(),
+      rotation:o.rotation.y,
+      scale:o.scale.x
+    }))
+  };
 }
-renderer.domElement.addEventListener('pointerdown',e=>{
- setMouse(e);
- const hits=raycaster.intersectObjects(furnitureGroup.children,true);
- if(hits.length){
-  let obj=hits[0].object;
-  while(obj.parent!==furnitureGroup&&obj.parent)obj=obj.parent;
-  if(obj.parent===furnitureGroup){
-   select(obj);
-   const point=raycaster.ray.intersectPlane(groundPlane,intersection);
-   if(point){
-    dragOffset.copy(obj.position).sub(point);
-    dragging=true;
-    controls.enabled=false;
-    renderer.domElement.setPointerCapture(e.pointerId);
-   }
+
+function saveCurrentRoom(){
+  if(!rooms[currentRoom])return;
+  rooms[currentRoom]=getRoomData();
+}
+
+function loadRoom(data){
+  wallColor=data.wallColor || "#eee4d6";
+  floorType=data.floorType || "wood";
+  document.getElementById("wallColor").value=wallColor;
+  document.getElementById("floorMaterial").value=floorType;
+  buildRoom();
+  roomObjects=[];
+  selected=null;
+  (data.objects || []).forEach(item=>{
+    createFurniture(item.type);
+    const obj=roomObjects[roomObjects.length-1];
+    obj.position.fromArray(item.position);
+    obj.rotation.y=item.rotation || 0;
+    obj.scale.setScalar(item.scale || 1);
+  });
+  selectObject(null);
+  document.getElementById("roomName").textContent=data.name;
+}
+
+function refreshRoomSelect(){
+  const select=document.getElementById("roomSelect");
+  select.innerHTML="";
+  rooms.forEach((room,index)=>{
+    const option=document.createElement("option");
+    option.value=index;
+    option.textContent=room.name;
+    select.appendChild(option);
+  });
+  select.value=currentRoom;
+  document.getElementById("roomName").textContent=rooms[currentRoom].name;
+}
+
+function saveDesign(){
+  saveCurrentRoom();
+  try{
+    localStorage.setItem("dreamRoomDesigner",JSON.stringify(rooms));
+    say("Your design has been saved on this device!");
+  }catch(e){
+    say("Could not save. Your browser storage may be full.");
   }
- }else{
-  select(null);
- }
-});
-renderer.domElement.addEventListener('pointermove',e=>{
- if(!dragging||!selected)return;
- setMouse(e);
- const point=raycaster.ray.intersectPlane(groundPlane,intersection);
- if(point){
-  selected.position.x=THREE.MathUtils.clamp(point.x+dragOffset.x,-4.3,4.3);
-  selected.position.z=THREE.MathUtils.clamp(point.z+dragOffset.z,-3.8,3.8);
-  syncData();
- }
-});
-function stopDrag(){
- dragging=false;
- controls.enabled=true;
-}
-renderer.domElement.addEventListener('pointerup',stopDrag);
-renderer.domElement.addEventListener('pointercancel',stopDrag);
-
-function save(){
- storeRoom();
- try{
-  localStorage.setItem('dream3dRooms',JSON.stringify(rooms));
-  localStorage.setItem('dream3dActive',String(activeRoom));
-  showToast('Designs saved on this device! ✓');
- }catch(e){showToast('Could not save your designs.')}
-}
-function downloadImage(){
- renderer.render(scene,camera);
- const link=document.createElement('a');
- link.download=(rooms[activeRoom].name||'Dream Room').replace(/[^a-z0-9]/gi,'-')+'.png';
- link.href=renderer.domElement.toDataURL('image/png');
- link.click();
- showToast('Room image downloaded!');
 }
 
-function showToast(msg){
- const t=$('toast');
- t.textContent=msg;t.classList.add('show');
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+function downloadPicture(){
+  renderer.render(scene,camera);
+  const link=document.createElement("a");
+  link.download=(rooms[currentRoom].name.replace(/[^a-z0-9]/gi,"-") || "dream-room")+".png";
+  link.href=renderer.domElement.toDataURL("image/png");
+  link.click();
+  say("Picture downloaded!");
 }
-function resize(){
- const w=$('viewport').clientWidth;
- const h=$('viewport').clientHeight;
- camera.aspect=w/h;
- camera.updateProjectionMatrix();
- renderer.setSize(w,h);
+
+function setCamera(mode){
+  cameraMode=mode;
+  if(mode==="top"){
+    camera.position.set(0,13,0.01);
+    camera.lookAt(0,0,0);
+  }else if(mode==="front"){
+    camera.position.set(0,4,14);
+    camera.lookAt(0,1.5,0);
+  }else{
+    camera.position.set(10,8,11);
+    camera.lookAt(0,1.3,0);
+  }
 }
-new ResizeObserver(resize).observe($('viewport'));
 
-try{
- const saved=JSON.parse(localStorage.getItem('dream3dRooms')||'null');
- if(Array.isArray(saved)&&saved.length&&saved.length<=8){
-  rooms=saved.map(r=>({
-   name:String(r.name||'My Room').slice(0,25),
-   wall:/^#[0-9a-f]{6}$/i.test(r.wall)?r.wall:'#e8dfd2',
-   floor:['wood','dark','marble','grey'].includes(r.floor)?r.floor:'wood',
-   furniture:Array.isArray(r.furniture)?r.furniture:[]
-  }));
-  activeRoom=Math.min(Number(localStorage.getItem('dream3dActive'))||0,rooms.length-1);
- }
-}catch(e){}
+function pointerPosition(event){
+  const rect=renderer.domElement.getBoundingClientRect();
+  mouse.x=((event.clientX-rect.left)/rect.width)*2-1;
+  mouse.y=-((event.clientY-rect.top)/rect.height)*2+1;
+}
 
-if(!rooms.length)rooms=[{name:'My Bedroom',wall:'#e8dfd2',floor:'wood',furniture:[]}];
+function pickFurniture(event){
+  pointerPosition(event);
+  raycaster.setFromCamera(mouse,camera);
+  const hits=raycaster.intersectObjects(roomObjects,true);
+  if(!hits.length)return null;
+  let object=hits[0].object;
+  while(object.parent && !roomObjects.includes(object))object=object.parent;
+  return roomObjects.includes(object)?object:null;
+}
 
-buildRoom();
-renderCatalogue();
-renderColors();
-addTabs();
-loadRoom();
-resize();
+function floorPoint(event){
+  pointerPosition(event);
+  raycaster.setFromCamera(mouse,camera);
+  const plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+  const point=new THREE.Vector3();
+  return raycaster.ray.intersectPlane(plane,point)?point:null;
+}
 
-// Make buttons accessible to the website
-Object.assign(window, {
-  save,
-  downloadImage,
-  newRoom,
-  cameraView,
-  setWall,
-  setFloor,
-  renameRoom,
-  rotateItem,
-  resizeItem,
-  deleteItem,
-  removeAll
-});
+function setupDragging(){
+  renderer.domElement.addEventListener("pointerdown",event=>{
+    pointerDown={x:event.clientX,y:event.clientY};
+    const hit=pickFurniture(event);
+    if(hit){
+      selectObject(hit);
+      const point=floorPoint(event);
+      if(point){
+        dragOffset.copy(hit.position).sub(point);
+        dragging=true;
+        renderer.domElement.setPointerCapture(event.pointerId);
+      }
+    }else{
+      selectObject(null);
+    }
+  });
+
+  renderer.domElement.addEventListener("pointermove",event=>{
+    if(!dragging || !selected)return;
+    const point=floorPoint(event);
+    if(point){
+      selected.position.x=THREE.MathUtils.clamp(point.x+dragOffset.x,-4.3,4.3);
+      selected.position.z=THREE.MathUtils.clamp(point.z+dragOffset.z,-4.3,4.3);
+    }
+  });
+
+  renderer.domElement.addEventListener("pointerup",()=>{
+    if(dragging)saveCurrentRoom();
+    dragging=false;
+  });
+  renderer.domElement.addEventListener("pointercancel",()=>dragging=false);
+
+  renderer.domElement.addEventListener("wheel",event=>{
+    event.preventDefault();
+    const direction=event.deltaY>0?1:-1;
+    camera.position.multiplyScalar(direction>0?1.08:.92);
+    camera.position.clampLength(5,24);
+  },{passive:false});
+}
 
 function animate(){
- requestAnimationFrame(animate);
- controls.update();
- renderer.render(scene,camera);
+  requestAnimationFrame(animate);
+  renderer.render(scene,camera);
 }
-animate();
+
+function resize(){
+  const width=view.clientWidth;
+  const height=view.clientHeight;
+  if(!width||!height)return;
+  camera.aspect=width/height;
+  camera.updateProjectionMatrix();
+  renderer.setSize(width,height,false);
+}
+
+function start(){
+  buildRoom();
+  renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  view.appendChild(renderer.domElement);
+  resize();
+  window.addEventListener("resize",resize);
+  setupDragging();
+  animate();
+}
+
+function init(){
+  try{
+    const saved=localStorage.getItem("dreamRoomDesigner");
+    if(saved){
+      const parsed=JSON.parse(saved);
+      if(Array.isArray(parsed)&&parsed.length)rooms=parsed;
+    }
+  }catch(e){}
+
+  if(!rooms.length){
+    rooms=[{
+      name:"My Dream Bedroom",
+      wallColor:"#eee4d6",
+      floorType:"wood",
+      objects:[]
+    }];
+  }
+  currentRoom=0;
+  start();
+  loadRoom(rooms[0]);
+  refreshRoomSelect();
+}
+
+// All buttons use event listeners so they work inside this module.
+document.getElementById("saveBtn").addEventListener("click",saveDesign);
+document.getElementById("downloadBtn").addEventListener("click",downloadPicture);
+
+document.getElementById("floorMaterial").addEventListener("change",event=>{
+  setFloor(event.target.value);
+});
+
+document.getElementById("wallColor").addEventListener("input",event=>{
+  setWall(event.target.value);
+});
+
+document.querySelectorAll("[data-wall]").forEach(button=>{
+  button.addEventListener("click",()=>setWall(button.dataset.wall));
+});
+
+document.querySelectorAll("[data-item]").forEach(button=>{
+  button.addEventListener("click",()=>createFurniture(button.dataset.item));
+});
+
+document.getElementById("rotateBtn").addEventListener("click",rotateSelected);
+document.getElementById("smallerBtn").addEventListener("click",()=>resizeSelected(-.15));
+document.getElementById("biggerBtn").addEventListener("click",()=>resizeSelected(.15));
+document.getElementById("removeBtn").addEventListener("click",removeSelected);
+document.getElementById("deselectBtn").addEventListener("click",()=>selectObject(null));
+
+document.getElementById("newRoomBtn").addEventListener("click",()=>{
+  saveCurrentRoom();
+  const number=rooms.length+1;
+  rooms.push({
+    name:"My New Room "+number,
+    wallColor:"#eee4d6",
+    floorType:"wood",
+    objects:[]
+  });
+  currentRoom=rooms.length-1;
+  loadRoom(rooms[currentRoom]);
+  refreshRoomSelect();
+  saveDesign();
+});
+
+document.getElementById("roomSelect").addEventListener("change",event=>{
+  saveCurrentRoom();
+  currentRoom=Number(event.target.value);
+  loadRoom(rooms[currentRoom]);
+  refreshRoomSelect();
+});
+
+document.getElementById("renameRoomBtn").addEventListener("click",()=>{
+  const name=prompt("What would you like to call this room?",rooms[currentRoom].name);
+  if(name && name.trim()){
+    rooms[currentRoom].name=name.trim();
+    refreshRoomSelect();
+    saveDesign();
+  }
+});
+
+document.getElementById("orbitBtn").addEventListener("click",()=>setCamera("orbit"));
+document.getElementById("topBtn").addEventListener("click",()=>setCamera("top"));
+document.getElementById("frontBtn").addEventListener("click",()=>setCamera("front"));
+
+document.getElementById("premiumBtn").addEventListener("click",()=>{
+  alert("Welcome to the Premium Collection! ✨\n\nPremium furniture collections are coming soon.");
+});
+
+init();
 </script>
 </body>
 </html>
